@@ -96,6 +96,45 @@ theorem bitPoly_one : bitPoly 1 = 1 := by
   rw [show 1 = Nat.bit true 0 by rfl, bitPoly_bit, bitPoly_zero]
   simp [bitCoeff]
 
+/-- Carry-less multiplication of bit patterns agrees with multiplication in
+`F₂[X]` whenever the explicit fuel consumes every bit of the second input. -/
+theorem bitPoly_mulFuel (fuel a b : Nat) (hb : b < 2 ^ fuel) :
+    bitPoly (mulFuel fuel a b) = bitPoly a * bitPoly b := by
+  induction fuel generalizing a b with
+  | zero =>
+      have hb0 : b = 0 := by simpa using hb
+      subst b
+      simp [mulFuel, bitPoly_zero]
+  | succ fuel ih =>
+      have htail : b >>> 1 < 2 ^ fuel := by
+        have hb' : Nat.bit (b.testBit 0) (b >>> 1) < 2 ^ (fuel + 1) := by
+          simpa only [b.bit_testBit_zero_shiftRight_one] using hb
+        exact Nat.bit_lt_two_pow_succ_iff.mp hb'
+      rw [mulFuel, bitPoly_xor, ih (a := a <<< 1) (b := b >>> 1) htail,
+        bitPoly_shiftLeft]
+      rw [show bitPoly b = C (bitCoeff (b.testBit 0)) + X * bitPoly (b >>> 1) by
+        conv_lhs => rw [← b.bit_testBit_zero_shiftRight_one]
+        exact bitPoly_bit _ _]
+      by_cases hbit : b % 2 = 1
+      · have htest : b.testBit 0 = true := Nat.mod_two_eq_one_iff_testBit_zero.mp hbit
+        rw [if_pos hbit, htest]
+        simp [bitCoeff]
+        ring
+      · have htest : b.testBit 0 = false := by
+          apply Bool.eq_false_of_not_eq_true
+          intro ht
+          exact hbit (Nat.mod_two_eq_one_iff_testBit_zero.mpr ht)
+        rw [if_neg hbit, htest]
+        simp [bitCoeff, bitPoly_zero]
+        ring
+
+/-- The fuel chosen by `mul` consumes every bit, so executable carry-less
+multiplication has its expected polynomial semantics. -/
+theorem bitPoly_mul (a b : Nat) :
+    bitPoly (mul a b) = bitPoly a * bitPoly b := by
+  unfold mul
+  exact bitPoly_mulFuel (b.log2 + 1) a b Nat.lt_log2_self
+
 theorem bitPoly_modStep_dvd (a modulus : Nat) :
     bitPoly modulus ∣ bitPoly (modStep a modulus) - bitPoly a := by
   unfold modStep
