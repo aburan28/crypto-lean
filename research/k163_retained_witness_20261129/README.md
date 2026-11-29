@@ -1,0 +1,84 @@
+# K-163 retained-witness certificate
+
+Date: 2026-11-29
+
+This record freezes the first self-contained Lean certificate recovered from the
+K-163 degree-45,641 isogeny experiment. It establishes the binary field tower
+and reconstructs the retained witness x-coordinate. It does **not** establish an
+isogeny, a dual map, an ECDLP speedup, or a weak-curve result.
+
+## Reproducibility boundary
+
+- Repository base: `fab2386e800b24f183b4b682bf81b10607be3f21`
+- Lean: `v4.35.0`
+- Mathlib: `cfc55fc58714a59dc06e6e79edc6d1d95140d3c2`
+- Retained GP verifier source hash from the archived run:
+  `70cf599c0c870e0d3d06a704eead2a1aabba3b7e37f43d8c313f203d2b783009`
+
+The archived source-to-transcript comparison matched all 20 coefficients. A
+fresh read of the encrypted producer repository was deliberately not attempted
+in this environment because the user deferred the KEY-dependent lane. The Lean
+file fixes the recovered coefficient transcript exactly; it does not claim a
+fresh producer execution.
+
+## Kernel-checked claims
+
+`CryptoLean/Curve/K163BinaryTower.lean` proves:
+
+1. The NIST sect163k1 modulus
+   `X^163 + X^7 + X^6 + X^3 + 1` is irreducible over `GF(2)`.
+2. The retained degree-20 modulus
+   `X^20 + X^17 + X^16 + X^12 + X^9 + X^6 + X^5 + X^4 + X^3 + X^2 + 1`
+   is irreducible over `GF(2)`.
+3. That degree-20 polynomial stays irreducible over the degree-163 base field.
+4. The resulting tower has relative degrees 163 and 20, total degree 3260,
+   and cardinality `2^3260`.
+
+`CryptoLean/Curve/K163RetainedWitness.lean` fixes all 20 recovered base-field
+coefficients, decodes them into the certified tower, and proves that the
+resulting tower element `retainedX` is nonzero.
+
+The axiom audit reports only Lean/Mathlib's standard logical axioms (`propext`,
+`Classical.choice`, and `Quot.sound`, as applicable). The two source files
+contain no `sorry`, `admit`, custom `axiom`, or `unsafe` declaration.
+
+## Commands
+
+With the repository's pinned toolchain available:
+
+```text
+lake build CryptoLean.Curve.K163BinaryTower
+lake build CryptoLean.Curve.K163RetainedWitness
+lake env lean research/k163_retained_witness_20261129/K163RetainedWitnessAxiomAudit.lean
+lake build CryptoLean
+```
+
+The full integration build completed successfully: 9,193 jobs.
+
+## Artifact hashes
+
+```text
+b23b83f0b0a2eeb20a8a26b0169fb394f9c4cd241c2f0cf3ec54959e20cdce3e  CryptoLean/Curve/K163BinaryTower.lean
+c360c2eda882f2475b2db4c897d1576fcd682a261c3023ccbd603ebdf05558ed  CryptoLean/Curve/K163RetainedWitness.lean
+dace742ed6a6c1d977bc1c1f2a8a8ad37f6452ec2968c9b9f5fc7dd62a79e158  .lake/build/lib/lean/CryptoLean/Curve/K163BinaryTower.olean
+60d9d6a5b6fcf95f2e50d6d1975cf968c94e2756420ecec1b4862b3ee018b0f4  .lake/build/lib/lean/CryptoLean/Curve/K163RetainedWitness.olean
+```
+
+## Remaining proof obligations
+
+Before this can support any weakness claim, the following must be certified:
+
+1. Bind `retainedX` to a selected full curve point, including a valid
+   Artin--Schreier y-coordinate.
+2. Prove the selected point has exact order 45,641.
+3. Reproduce and certify the retained ladder representatives at 19,683 and
+   25,959.
+4. Prove the Koblitz relation `tau^2 - tau + [2] = 0` on the selected point.
+5. Construct the degree-45,641 forward map, its dual, kernels, and both
+   compositions.
+6. Measure end-to-end transfer and ECDLP costs against matched native controls.
+
+The large conductor gap is therefore a search lead, not evidence of reduced
+ECDLP hardness. The next proof target is the selected-point binding and exact
+order certificate; the KEY-dependent producer should remain gated until the
+independent degree-73 control succeeds.
