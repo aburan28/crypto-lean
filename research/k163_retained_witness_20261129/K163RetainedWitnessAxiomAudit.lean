@@ -1,7 +1,9 @@
 import CryptoLean.Curve.K163BinaryTower
+import CryptoLean.Curve.K163ConductorGap
 import CryptoLean.Curve.K163RetainedWitness
 
 open CryptoLean.Curve.K163BinaryTower
+open CryptoLean.Curve.K163ConductorGap
 open CryptoLean.Curve.K163RetainedWitness
 
 #check irreducible_p20
@@ -11,6 +13,10 @@ open CryptoLean.Curve.K163RetainedWitness
 #check natCard_K163TowerField
 #check baseFromNat_first_ne_zero
 #check retainedX_ne_zero
+#check subgroupOrder_mod_gapPrime
+#check gapDegree_coprime_subgroupOrder
+#check map_generator_order_eq
+#check dlog_transfer_degree45641
 
 #print axioms irreducible_p20
 #print axioms irreducible_p163
@@ -19,3 +25,7 @@ open CryptoLean.Curve.K163RetainedWitness
 #print axioms natCard_K163TowerField
 #print axioms baseFromNat_first_ne_zero
 #print axioms retainedX_ne_zero
+#print axioms subgroupOrder_mod_gapPrime
+#print axioms gapDegree_coprime_subgroupOrder
+#print axioms map_generator_order_eq
+#print axioms dlog_transfer_degree45641

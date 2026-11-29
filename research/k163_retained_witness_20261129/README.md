@@ -38,6 +38,15 @@ fresh producer execution.
 coefficients, decodes them into the certified tower, and proves that the
 resulting tower element `retainedX` is nonzero.
 
+`CryptoLean/Curve/K163ConductorGap.lean` proves the exact arithmetic boundary
+for the degree-45,641 lane: the NIST subgroup order is congruent to 28,386
+modulo 45,641, hence the two are coprime. It then specializes the existing
+generic dual-map theorem to prove that a degree-45,641 map with dual preserves
+the generator order and transfers every image discrete logarithm unchanged
+back to the original K-163 subgroup. Thus the large conductor gap alone cannot
+remove or shrink the target DLP; endpoint arithmetic cost remains a separate
+measurement question.
+
 The axiom audit reports only Lean/Mathlib's standard logical axioms (`propext`,
 `Classical.choice`, and `Quot.sound`, as applicable). The two source files
 contain no `sorry`, `admit`, custom `axiom`, or `unsafe` declaration.
@@ -48,19 +57,23 @@ With the repository's pinned toolchain available:
 
 ```text
 lake build CryptoLean.Curve.K163BinaryTower
+lake build CryptoLean.Curve.K163ConductorGap
 lake build CryptoLean.Curve.K163RetainedWitness
 lake env lean research/k163_retained_witness_20261129/K163RetainedWitnessAxiomAudit.lean
 lake build CryptoLean
 ```
 
-The full integration build completed successfully: 9,193 jobs.
+The full integration build completed successfully after the K-163
+specialization: 9,194 jobs.
 
 ## Artifact hashes
 
 ```text
 b23b83f0b0a2eeb20a8a26b0169fb394f9c4cd241c2f0cf3ec54959e20cdce3e  CryptoLean/Curve/K163BinaryTower.lean
+b02fb59877687e6963175fa1081d9f3e967bf06148153e956fefef380c62d4df  CryptoLean/Curve/K163ConductorGap.lean
 c360c2eda882f2475b2db4c897d1576fcd682a261c3023ccbd603ebdf05558ed  CryptoLean/Curve/K163RetainedWitness.lean
 dace742ed6a6c1d977bc1c1f2a8a8ad37f6452ec2968c9b9f5fc7dd62a79e158  .lake/build/lib/lean/CryptoLean/Curve/K163BinaryTower.olean
+80eb52681420f8842bcc67aa50ec92c2356f760e44cc319e8d536debf26602fd  .lake/build/lib/lean/CryptoLean/Curve/K163ConductorGap.olean
 60d9d6a5b6fcf95f2e50d6d1975cf968c94e2756420ecec1b4862b3ee018b0f4  .lake/build/lib/lean/CryptoLean/Curve/K163RetainedWitness.olean
 ```
 
@@ -78,7 +91,8 @@ Before this can support any weakness claim, the following must be certified:
    compositions.
 6. Measure end-to-end transfer and ECDLP costs against matched native controls.
 
-The large conductor gap is therefore a search lead, not evidence of reduced
-ECDLP hardness. The next proof target is the selected-point binding and exact
-order certificate; the KEY-dependent producer should remain gated until the
-independent degree-73 control succeeds.
+The large conductor gap remains useful for studying endpoint formulas and
+evaluation cost, but the Lean specialization now proves that its coprime dual
+pair preserves the NIST subgroup DLP exactly. The next proof target for the
+retained witness is selected-point binding and exact order; the KEY-dependent
+producer should remain gated until the independent degree-73 control succeeds.
