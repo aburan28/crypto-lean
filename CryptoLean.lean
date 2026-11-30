@@ -5,6 +5,7 @@ import CryptoLean.Curve.ConductorGap
 import CryptoLean.Curve.ConductorGapBridges
 import CryptoLean.Curve.K163BinaryTower
 import CryptoLean.Curve.K163ConductorGap
+import CryptoLean.Curve.K163EndpointCertificate
 import CryptoLean.Curve.K163RetainedWitness
 import CryptoLean.Curve.QuadraticNormTransport
 import CryptoLean.Curve.Identities

@@ -8,6 +8,39 @@ namespace CryptoLean.Curve.K163RetainedWitness
 noncomputable def baseFromNat (a : ℕ) : K163BaseField :=
   AdjoinRoot.mk p163 (bitsPoly (decodeNat 163 a))
 
+set_option maxRecDepth 100000 in
+theorem baseFromNat_xor (a b : ℕ) :
+    baseFromNat (a ^^^ b) = baseFromNat a + baseFromNat b := by
+  unfold baseFromNat bitsPoly
+  rw [decodeNat_xor, bitsEval_xor (CharTwo.two_eq_zero : (2 : F2[X]) = 0)]
+  exact map_add (AdjoinRoot.mk p163) _ _
+
+private theorem p163_bits_at_root :
+    bitsEval (AdjoinRoot.root p163) (decodeNat 163 201 ++ [true]) = 0 := by
+  change bitsEval ((AdjoinRoot.mk p163) X) (decodeNat 163 201 ++ [true]) = 0
+  rw [← map_bitsEval (AdjoinRoot.mk p163) X]
+  change (AdjoinRoot.mk p163) (bitsPoly (decodeNat 163 201 ++ [true])) = 0
+  rw [← p163_eq_bitsPoly]
+  exact AdjoinRoot.mk_self
+
+private theorem two_eq_zero_at_p163_root : (2 : K163BaseField) = 0 := by
+  simpa only [map_ofNat, map_zero] using
+    congrArg (AdjoinRoot.mk p163) (CharTwo.two_eq_zero : (2 : F2[X]) = 0)
+
+theorem baseFromNat_square (a : ℕ) :
+    baseFromNat (natSquareMod 163 201 a) = baseFromNat a ^ 2 := by
+  unfold baseFromNat bitsPoly
+  rw [map_bitsEval, map_bitsEval]
+  exact bitsEval_natSquareMod two_eq_zero_at_p163_root (AdjoinRoot.root p163)
+    163 201 a p163_bits_at_root
+
+theorem baseFromNat_mul (a b : ℕ) :
+    baseFromNat (natMulMod 163 201 a b) = baseFromNat a * baseFromNat b := by
+  unfold baseFromNat bitsPoly
+  rw [map_bitsEval, map_bitsEval, map_bitsEval]
+  exact bitsEval_natMulMod two_eq_zero_at_p163_root (AdjoinRoot.root p163)
+    163 201 a b p163_bits_at_root
+
 theorem natDegree_bitsEval_cons_le (b : Bool) (l : List Bool) :
     (bitsEval (X : F2[X]) (b :: l)).natDegree ≤ l.length := by
   induction l generalizing b with

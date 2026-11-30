@@ -142,6 +142,33 @@ theorem bitsEval_natSquareMod {R : Type*} [CommRing R] (h2 : (2 : R) = 0)
     rw [bitsEval_natReduceStep h2 x n mask _ _ h, bitsEval_natReduceStep h2 x n mask _ _ h, ih]
     cases b <;> simp [bitsEval, add_sq, h2] <;> ring
 
+/-- Carryless multiplication followed by reduction modulo the binary field polynomial. -/
+def natMulMod (n mask : ℕ) (a b : ℕ) : ℕ :=
+  (decodeNat n a).foldr (fun bit r =>
+    let xr := natReduceStep n mask false r
+    if bit then xr ^^^ b else xr) 0
+
+theorem bitsEval_natMulMod {R : Type*} [CommRing R] (h2 : (2 : R) = 0)
+    (x : R) (n mask a b : ℕ) (h : bitsEval x (decodeNat n mask ++ [true]) = 0) :
+    bitsEval x (decodeNat n (natMulMod n mask a b)) =
+      bitsEval x (decodeNat n a) * bitsEval x (decodeNat n b) := by
+  unfold natMulMod
+  generalize decodeNat n a = l
+  induction l with
+  | nil => simp [decodeNat_zero, bitsEval_replicate_false, bitsEval]
+  | cons bit l ih =>
+    simp only [List.foldr_cons]
+    cases bit
+    · simp only [Bool.false_eq_true, ite_false]
+      rw [bitsEval_natReduceStep h2 x n mask _ _ h, ih]
+      simp [bitsEval]
+      ring
+    · simp only [ite_true]
+      rw [decodeNat_xor, bitsEval_xor h2,
+        bitsEval_natReduceStep h2 x n mask _ _ h, ih]
+      simp [bitsEval]
+      ring
+
 def natFrob (n mask : ℕ) (k : ℕ) : ℕ := (natSquareMod n mask)^[k] 2
 
 theorem decodeNat_X (n : ℕ) :
