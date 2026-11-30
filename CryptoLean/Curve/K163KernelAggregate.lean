@@ -26,6 +26,43 @@ noncomputable section
 
 variable {K : Type*} [Field K]
 
+/-! ## Concrete Frobenius-orbit compression -/
+
+def gapDegree : ℕ := 45641
+
+def qFrobeniusScalar : ℕ := 7196
+
+def qScalarPower : ℕ → ℕ
+  | 0 => 1
+  | n + 1 => (qScalarPower n * qFrobeniusScalar) % gapDegree
+
+/-- Canonical representative of a nonzero residue after identifying `i` and
+`-i`, matching equality of elliptic-curve x-coordinates. -/
+def signedIndex (i : ℕ) : ℕ :=
+  let r := i % gapDegree
+  min r (gapDegree - r)
+
+def qOrbitIndices (i : ℕ) : List ℕ :=
+  (List.range 20).map fun j => signedIndex (i * qScalarPower j)
+
+def qOrbitRepresentative (i : ℕ) : ℕ :=
+  (qOrbitIndices i).foldl min gapDegree
+
+/-- Exact signed period of the base-field Frobenius scalar on the
+degree-45,641 kernel indices. -/
+theorem qScalar_signed_period_is_twenty :
+    qScalarPower 20 = gapDegree - 1 ∧
+      (List.range 19).all (fun j =>
+        qScalarPower (j + 1) != 1 && qScalarPower (j + 1) != gapDegree - 1) = true := by
+  decide +kernel
+
+/-- Arithmetic quotient after grouping the 22,820 nonzero x-coordinate
+indices into signed-period-20 orbits. The separate concrete Frobenius-action
+certificate is still required before applying this compression to K-163. -/
+theorem kernel_half_size_orbit_factorization :
+    (gapDegree - 1) / 2 = 1141 * 20 := by
+  decide +kernel
+
 /-- The three accumulators used by the signed Vélu evaluator. -/
 @[ext] structure Aggregate3 where
   e1 : K
@@ -192,6 +229,8 @@ theorem producerInverseAggregates_eq_hasseDeriv_div
 #print axioms inverseAggregates_mul_eval_eq_hasseDeriv
 #print axioms inverseAggregates_eq_hasseDeriv_div
 #print axioms producerInverseAggregates_eq_hasseDeriv_div
+#print axioms qScalar_signed_period_is_twenty
+#print axioms kernel_half_size_orbit_factorization
 
 end
 
