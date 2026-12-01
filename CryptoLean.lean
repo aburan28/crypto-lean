@@ -3,6 +3,12 @@ import CryptoLean.Bridge.Iterate
 import CryptoLean.Curve.Conductor
 import CryptoLean.Curve.ConductorGap
 import CryptoLean.Curve.ConductorGapBridges
+import CryptoLean.Curve.K163BinaryTower
+import CryptoLean.Curve.K163ConductorGap
+import CryptoLean.Curve.K163EndpointCertificate
+import CryptoLean.Curve.K163RetainedWitness
+import CryptoLean.Curve.K163VeluEvaluation
+import CryptoLean.Curve.K163ScalarCertificate
 import CryptoLean.Curve.QuadraticNormTransport
 import CryptoLean.Curve.Identities
 import CryptoLean.Curve.LineIncidence
