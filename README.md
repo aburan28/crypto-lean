@@ -22,6 +22,17 @@ must build on the same toolchain (Lake requires it).
 Promoted files name their source; new laws document their consumer and
 mathematical reference.
 
+`CryptoLean.Group.KernelTransport` transports a discrete logarithm along
+`f : A →+ B` from a torsion kernel alone. If `f` kills only `m`-torsion
+elements of a subgroup `S`, and each element of `S` is killed by a number
+coprime to `m`, then `f` is injective on `S`, `k • f G = f Q ↔ k • G = Q`, and
+`#f(S) = #S`. `ker_torsion_of_dual` shows that the reverse-map hypothesis of
+`CoprimeTransport.dlog_transport_iff` implies this kernel hypothesis. Its
+consumer is the genus-3 `(2,2,2)` transfer in `isogeny-labs/crypto`
+(`research/g3_affine_isogeny_points_20261202`), where the kernel `K ⊆ J[2]` is
+known and no dual map is constructed. These are group-level statements, with no
+claim about morphisms of curves or evaluation cost.
+
 `CryptoLean.Polynomial.EllipticMaps` supplies the cleared doubling quartic,
 degree-two Vélu curve residual and its kernel-root/affine specializations.
 They concern semantic rings and fields. Native source binding, rational-root
