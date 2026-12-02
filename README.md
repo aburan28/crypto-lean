@@ -59,6 +59,13 @@ slopes has at most 2s distinct-abscissa affine partners for any known curve
 point. It is a geometric count; probabilistic sampling and algorithm costs
 remain consumer obligations. See `docs/line-incidence-20261115.md`.
 
+`CryptoLean.Curve.BaseFieldPoints` shows that every `K`-algebra map fixes the image of the
+`K`-rational points of a Weierstrass curve (`Point.map f ∘ Point.map (ofId K L) =
+Point.map (ofId K L')`). In particular, over `F_q` the `q`-power Frobenius is the identity on
+`E(F_q)` and fixes its image in `E(L)`. It is used for the step "`u + v·π` acts on `E(F_p)` as
+`u + v`" of a CM scalar-action argument, and it makes no isogeny or endomorphism-ring claim. See
+`docs/base-field-points-20261129.md`.
+
 `CryptoLean.Group.SubsetFourier` assembles finite-subset Parseval and actual
 additive-triple counts from existing character orthogonality. An explicit
 nontrivial-character bound M yields the triple-count deviation M*|S|. The
