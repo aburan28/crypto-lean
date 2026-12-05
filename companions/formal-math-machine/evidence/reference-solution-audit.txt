@@ -1,0 +1,77 @@
+# Independent audit of the reference proofs of anthropics/formal-math, project lattices
+# Source: clone of anthropics/formal-math at 6bb031d7ecd6f25331359cd20e5d4333f389da9b (lattices/ unchanged since 487d55985d80)
+# Commands: lake exe cache get; lake build Solution.Machine; lake env lean audit_solution.lean
+# where audit_solution.lean = 'import Solution.Machine' + '#print axioms <name>' for the 63 names of comparator-machine.json
+# Build: 'Build completed successfully (2820 jobs)', exit 0. A first attempt reported four failed targets, all 'interrupted system call' errors opening Mathlib .olean files under heavy load; the resumed build completed.
+# Recorded (UTC): 2026-12-05T04:08:52Z. Audit exit code: 0.
+
+✔ [2820/2820] Built Solution.Machine (8.4s)
+Build completed successfully (2820 jobs).
+
+'Crypto.Complexity.turing_simulates_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.turing_simulates_machine_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.polyTimeStr_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.polySpaceStr_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.polyComputable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.polyComputable_iff_withoutCoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.mem_P_iff_polyTimeStr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.P_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.BPP_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.mem_PSPACE_iff_polySpaceStr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.PSPACE_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.mem_BQP_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.BQP_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.machine_eq_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.startsWithOne_mem_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.polyTime_eq_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.solvedBy_amplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.P_subset_BPP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.BPP_subset_BQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.polyTime_subset_polySpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.P_subset_PSPACE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.polyTime_subset_onAllAnswers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.PolyTime.onAllAnswers_subset_onTrueAnswers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Crypto.Complexity.polySpace_subset_onAllAnswers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.PolySpace.onAllAnswers_subset_onTrueAnswers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Crypto.Complexity.relative_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.relative_BPP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.relative_BQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.relative_PSPACE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.mem_PSPACE_of_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.iUnion_P_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.iUnion_BPP_BPP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.iUnion_BQP_BQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.iUnion_PSPACE_PSPACE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.iUnion_BQP_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.PolyTime.compl_mem_onTrueAnswers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.PolyTime.compl_mem_onAllAnswers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.compl_mem_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.compl_mem_BPP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.compl_mem_BQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.exists_spelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.one_call_decides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.mem_polyTime_onAllAnswers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.mem_polySpace_onAllAnswers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.coherent_call_decides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.QCirc.sum_outProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.TM2.Uniform.size_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.circuits_simulate_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.circuits_sample_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.promiseBQP_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Prog.space_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.depth_le_cost_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.depth_eq_zero_of_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.qubitsWithin_zero_of_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.gate_mem_unitaryGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.weight_nonneg_sum_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.callCost_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.sum_weight_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.qubitsWithin_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.uses_time_for_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.haltsOrAsks_of_call' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.never_calls_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.exists_hostProgram_without_coin' depends on axioms: [propext, Classical.choice, Quot.sound]

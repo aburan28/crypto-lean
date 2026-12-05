@@ -1,0 +1,86 @@
+{
+ "4": {
+  "N": 32,
+  "samples": 200000,
+  "phi_std": 0.24993345404248982,
+  "phi_std_times_2pow_n_over_2": 0.9997338161699593,
+  "phi_absmax": 0.875,
+  "P_absPhi_gt_0.1": 0.762795,
+  "P_absPhi_gt_0.2": 0.437675,
+  "P_absPhi_gt_0.6": 0.01352,
+  "P_absPhi_gt_1.0": 0.0,
+  "P_absPhi_gt_1.99": 0.0
+ },
+ "5": {
+  "N": 64,
+  "samples": 200000,
+  "phi_std": 0.17636271853058968,
+  "phi_std_times_2pow_n_over_2": 0.9976581937717949,
+  "phi_absmax": 0.7071067811865475,
+  "P_absPhi_gt_0.1": 0.55966,
+  "P_absPhi_gt_0.2": 0.251895,
+  "P_absPhi_gt_0.6": 0.000205,
+  "P_absPhi_gt_1.0": 0.0,
+  "P_absPhi_gt_1.99": 0.0
+ },
+ "6": {
+  "N": 128,
+  "samples": 200000,
+  "phi_std": 0.12490293425925085,
+  "phi_std_times_2pow_n_over_2": 0.9992234740740068,
+  "phi_absmax": 0.484375,
+  "P_absPhi_gt_0.1": 0.429425,
+  "P_absPhi_gt_0.2": 0.1148,
+  "P_absPhi_gt_0.6": 0.0,
+  "P_absPhi_gt_1.0": 0.0,
+  "P_absPhi_gt_1.99": 0.0
+ },
+ "7": {
+  "N": 256,
+  "samples": 200000,
+  "phi_std": 0.08841070757133591,
+  "phi_std_times_2pow_n_over_2": 1.0002529736510795,
+  "phi_absmax": 0.40879610787347276,
+  "P_absPhi_gt_0.1": 0.25246,
+  "P_absPhi_gt_0.2": 0.02263,
+  "P_absPhi_gt_0.6": 0.0,
+  "P_absPhi_gt_1.0": 0.0,
+  "P_absPhi_gt_1.99": 0.0
+ },
+ "8": {
+  "N": 512,
+  "samples": 200000,
+  "phi_std": 0.06277306070291613,
+  "phi_std_times_2pow_n_over_2": 1.0043689712466581,
+  "phi_absmax": 0.30078125,
+  "P_absPhi_gt_0.1": 0.109525,
+  "P_absPhi_gt_0.2": 0.00134,
+  "P_absPhi_gt_0.6": 0.0,
+  "P_absPhi_gt_1.0": 0.0,
+  "P_absPhi_gt_1.99": 0.0
+ },
+ "10": {
+  "N": 2048,
+  "samples": 50000,
+  "phi_std": 0.031117953815846987,
+  "phi_std_times_2pow_n_over_2": 0.9957745221071036,
+  "phi_absmax": 0.1396484375,
+  "P_absPhi_gt_0.1": 0.0014,
+  "P_absPhi_gt_0.2": 0.0,
+  "P_absPhi_gt_0.6": 0.0,
+  "P_absPhi_gt_1.0": 0.0,
+  "P_absPhi_gt_1.99": 0.0
+ },
+ "12": {
+  "N": 8192,
+  "samples": 50000,
+  "phi_std": 0.015549496338943467,
+  "phi_std_times_2pow_n_over_2": 0.9951677656923819,
+  "phi_absmax": 0.07177734375,
+  "P_absPhi_gt_0.1": 0.0,
+  "P_absPhi_gt_0.2": 0.0,
+  "P_absPhi_gt_0.6": 0.0,
+  "P_absPhi_gt_1.0": 0.0,
+  "P_absPhi_gt_1.99": 0.0
+ }
+}
