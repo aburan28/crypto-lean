@@ -1,5 +1,9 @@
 # P vs BQP — Honest Research Program
 
+*(Copy of the canonical program log as of 2026-12-05 UTC. Paths such as `pr/`, `exp/`, `verify/` below refer to the
+session's working directory `/Volumes/SSD990/llm/tmp/opencode/p-vs-bqp/`; the reports and experiments are reproduced
+under `research/` here, fetched third-party sources under `src/` are not.)*
+
 **Goal (user-set):** prove `Machine.BQP ⊆ Machine.P` (equivalently `P = BQP`, since `P ⊆ BQP` is proven).
 **Status of the goal:** open problem since Bernstein–Vazirani 1993; no proof known as of Dec 4, 2026.
 This program pursues every legitimate avenue. Success is **not** guaranteed and will **not** be claimed
@@ -163,3 +167,22 @@ Queued follow-ups for WS-A, with measured scope:
   blocker rather than forking unasked. PR body drafted at `pr/PR_BODY.md`. The research-corpus checkout
   (`research-kb-sources/formal-math`) was restored to its committed state; the work lives in the branch and in
   `pr/challenge-machine.patch`. Research notes have no repository to belong to (to be decided by the owner).
+- **2026-12-05 (UTC)** Owner directed the deliverables to the organisation's own repositories ("crypto-lean or knowledge base").
+  * Knowledge corpus (`isogeny-labs/crypto-autoresearcher`, branch `opencode/p-vs-bqp-knowledge-20261205`, **PR 3571,
+    MERGED 2026-12-05T04:09:22Z** by auto-merge; required checks `progress-fidelity` and `formal workspace` green;
+    `pcc-gate` is red on every PR in that repo for unrelated artifact-manifest reasons): 3 `KN-OPEN` entries
+    (`KN-OPEN-5ac560` BQP ⊆ P; `KN-OPEN-abf028` cheap predictor of the simulator's bad inputs; `KN-OPEN-700ea9`
+    BQP-hardness of influence estimation) and 11 `KN-LIT` entries for the quantum-complexity sources, all absent before.
+    Two identifiers corrected against the arXiv API before writing (quant-ph/9701001 is BBBV, not Bernstein–Vazirani;
+    the recalled Aaronson–Wigderson ID belongs to another paper — cited by venue, identifier left empty).
+    No `KN-FIND` (Coordinator-only promotion) and no session receipt (this was not a program skill session).
+  * Lean (`aburan28/crypto-lean`, branch `feat/formal-math-machine-companion-20261204`, **PR 51**):
+    `companions/formal-math-machine/`, a self-contained Lake workspace pinned to the `lattices` toolchain and Mathlib
+    revision, requiring `anthropics/formal-math` at `6bb031d` (`subDir = "lattices"`). `FormalMathMachine/Machine.lean`
+    is derived mechanically (`tools/derive_companion.py`) from the inline-proofs sheet: 50 unproved statements dropped,
+    13 kept, reproduced byte-for-byte. Verified: build from scratch (1995 jobs, exit 0); 13 axiom reports clean;
+    the repo's own gate on the companion `PASS 82 thm 0 trusted`; selftest passed. The root-project gate was killed
+    three times by server restarts during heavy builds and was re-run at background priority.
+  * Two slips, both cleaned: a `$G` variable that zsh does not word-split left the first commit unmade while the push
+    created a stray branch on `aburan28/crypto-autoresearcher` (deleted); and the cross-fork PR failed because that
+    repository is not a GitHub fork — switched to the org's convention of pushing `opencode/<slug>-<date>` to upstream.
