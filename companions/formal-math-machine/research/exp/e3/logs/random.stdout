@@ -1,0 +1,32 @@
+[17:06:54 +    0.2s] == random_T1_w0_s1: q=4 var=0.011937 mean=0.4796 min=0.116 max=0.861
+[17:07:02 +    8.1s]   eps=0.1   delta=0.1   rule=max   v0/Var=0.042 depth=16 (mean leaf depth 15.89) leaves= 57262 |B|=     0 dens=0 (delta=0.1) err_dec=0.0117 infmax/w0>=3.74e+10  |p-mean|>eps: 0.372
+[17:07:11 +   16.9s]   eps=0.1   delta=0.1   rule=first v0/Var=0.042 depth=16 (mean leaf depth 15.77) leaves= 52246 |B|=     0 dens=0 (delta=0.1) err_dec=0.0166 infmax/w0>=5.26e+10  |p-mean|>eps: 0.372
+[17:07:15 +   21.5s]   eps=0.1   delta=0.5   rule=max   v0/Var=0.209 depth=16 (mean leaf depth 15.52) leaves= 33892 |B|=   204 dens=0.00311 (delta=0.5) err_dec=0.0865 infmax/w0>=2.18e+09  |p-mean|>eps: 0.372
+[17:07:20 +   26.7s]   eps=0.1   delta=0.5   rule=first v0/Var=0.209 depth=16 (mean leaf depth 15.32) leaves= 31338 |B|=   190 dens=0.0029 (delta=0.5) err_dec=0.0885 infmax/w0>=2.42e+09  |p-mean|>eps: 0.372
+[17:07:21 +   27.1s]   eps=0.2   delta=0.5   rule=max   v0/Var=0.838 depth=16 (mean leaf depth 13.69) leaves=  1158 |B|=  1590 dens=0.0243 (delta=0.5) err_dec=0.324 infmax/w0>=1.81e+08  |p-mean|>eps: 0.0647
+[17:07:21 +   27.5s]   eps=0.2   delta=0.5   rule=first v0/Var=0.838 depth=16 (mean leaf depth 13.40) leaves=  1866 |B|=  1530 dens=0.0233 (delta=0.5) err_dec=0.341 infmax/w0>=1.98e+08  |p-mean|>eps: 0.0647
+[17:07:29 +   35.2s]   [analysis] eps=0.1 delta=0.1 rule=max: |B|=0 (depth 16, leaves 57262)
+[17:08:06 +   72.2s]   [analysis] eps=0.2 delta=0.298 rule=max: |B|=40 dens=0.00061 leaves=11570 (bad in 26) xor-stab=2 sigclasses=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] transp=0 randperm=0/2000 oracleAUC=0.914 p-range of bad=[0.216,0.762]
+[17:08:06 +   72.2s]       LD-Fourier mass ratios=[0.0, 3.722, 0.0, 3.02] max/baseline=[0.0, 5.06, 0.0, 5.69] MC percentiles mass={'1': 0.0, '2': 1.0, '3': 0.0} max={'1': 0.0, '2': 1.0, '3': 0.0}
+[17:08:06 +   72.2s]       weight-cell FN={'fn@flag<=0.001220703125': None, 'fn@flag<=0.006103515625': None, 'fn@flag<=0.1': 0.9, 'fn@flag<=0.5': 0.55, 'fn@flag<=1.0': 0.0}
+[17:08:06 +   72.2s]       leaf-id FN={'fn@flag<=0.001220703125': None, 'fn@flag<=0.006103515625': None, 'fn@flag<=0.1': 0.0, 'fn@flag<=0.5': 0.0, 'fn@flag<=1.0': 0.0}
+[17:08:06 +   72.2s]       leafvar high-first FN={'fn@flag<=0.001220703125': 1.0, 'fn@flag<=0.006103515625': 1.0, 'fn@flag<=0.1': 0.65, 'fn@flag<=0.5': 0.05, 'fn@flag<=1.0': 0.0}
+[17:08:06 +   72.2s]       leafvar low-first FN={'fn@flag<=0.001220703125': None, 'fn@flag<=0.006103515625': None, 'fn@flag<=0.1': 1.0, 'fn@flag<=0.5': 0.95, 'fn@flag<=1.0': 0.0}
+[17:08:06 +   72.2s]       best single bit={'bit': 0, 'value': 0, 'fn': 0.5, 'flag': 0.5}
+[17:08:06 +   72.2s]       q=1 cover: min flag rate (zero FN)=1 coords=[0] random-set baseline median=1 (n=20) FN@flag<=2dens,10dens,0.1,0.5: [None, None, None, None]
+[17:08:06 +   72.2s]       q=2 cover: min flag rate (zero FN)=1 coords=[0, 1] random-set baseline median=1 (n=20) FN@flag<=2dens,10dens,0.1,0.5: [None, None, None, 0.45]
+[17:08:06 +   72.2s]       q=3 cover: min flag rate (zero FN)=0.75 coords=[0, 2, 3] random-set baseline median=0.875 (n=20) FN@flag<=2dens,10dens,0.1,0.5: [None, None, None, 0.25]
+[17:08:06 +   72.2s]       top bad leaves (depth,size,bad,frac_bad,var): [(8, 256, 4, 0.016, '0.0058'), (8, 256, 4, 0.016, '0.0058'), (9, 128, 2, 0.016, '0.0055'), (9, 128, 2, 0.016, '0.0056'), (7, 512, 2, 0.004, '0.0055'), (8, 256, 2, 0.008, '0.0054')]
+[17:08:06 +   72.2s]       leaf depth hist=[0, 0, 0, 0, 0, 0, 0, 12, 22, 46, 136, 212, 648, 592, 1986, 1420, 6496]  bad weight hist=[0, 0, 0, 0, 2, 3, 4, 7, 8, 7, 4, 3, 2, 0, 0, 0, 0]
+[17:08:54 +  120.5s]   [analysis] eps=0.2 delta=0.477 rule=max: |B|=1172 dens=0.0179 leaves=2150 (bad in 184) xor-stab=2 sigclasses=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] transp=0 randperm=0/2000 oracleAUC=0.934 p-range of bad=[0.139,0.861]
+[17:08:54 +  120.5s]       LD-Fourier mass ratios=[0.0, 27.459, 0.0, 8.76] max/baseline=[0.0, 16.74, 0.0, 11.91] MC percentiles mass={'1': 0.0, '2': 1.0, '3': 0.0} max={'1': 0.0, '2': 1.0, '3': 0.0}
+[17:08:54 +  120.5s]       weight-cell FN={'fn@flag<=0.0357666015625': None, 'fn@flag<=0.1788330078125': 0.8481228668941979, 'fn@flag<=0.1': None, 'fn@flag<=0.5': 0.5204778156996587, 'fn@flag<=1.0': 0.0}
+[17:08:54 +  120.5s]       leaf-id FN={'fn@flag<=0.0357666015625': 0.9180887372013652, 'fn@flag<=0.1788330078125': 0.6109215017064846, 'fn@flag<=0.1': 0.773037542662116, 'fn@flag<=0.5': 0.1689419795221843, 'fn@flag<=1.0': 0.0}
+[17:08:54 +  120.5s]       leafvar high-first FN={'fn@flag<=0.0357666015625': 0.9402730375426621, 'fn@flag<=0.1788330078125': 0.7047781569965871, 'fn@flag<=0.1': 0.8464163822525598, 'fn@flag<=0.5': 0.2901023890784983, 'fn@flag<=1.0': 0.0}
+[17:08:54 +  120.5s]       leafvar low-first FN={'fn@flag<=0.0357666015625': 1.0, 'fn@flag<=0.1788330078125': 0.9641638225255973, 'fn@flag<=0.1': 0.9914675767918089, 'fn@flag<=0.5': 0.71160409556314, 'fn@flag<=1.0': 0.0}
+[17:08:54 +  120.5s]       best single bit={'bit': 0, 'value': 0, 'fn': 0.5, 'flag': 0.5}
+[17:08:54 +  120.5s]       q=1 cover: min flag rate (zero FN)=1 coords=[0] random-set baseline median=1 (n=20) FN@flag<=2dens,10dens,0.1,0.5: [None, None, None, None]
+[17:08:54 +  120.5s]       q=2 cover: min flag rate (zero FN)=1 coords=[0, 1] random-set baseline median=1 (n=20) FN@flag<=2dens,10dens,0.1,0.5: [None, None, None, 0.488]
+[17:08:54 +  120.5s]       q=3 cover: min flag rate (zero FN)=1 coords=[0, 1, 2] random-set baseline median=1 (n=20) FN@flag<=2dens,10dens,0.1,0.5: [None, None, None, 0.415]
+[17:08:54 +  120.5s]       top bad leaves (depth,size,bad,frac_bad,var): [(5, 2048, 62, 0.03, '0.0091'), (5, 2048, 62, 0.03, '0.0091'), (5, 2048, 48, 0.023, '0.0073'), (5, 2048, 48, 0.023, '0.0073'), (6, 1024, 43, 0.042, '0.0084'), (6, 1024, 43, 0.042, '0.0084')]
+[17:08:54 +  120.5s]       leaf depth hist=[0, 0, 0, 0, 0, 4, 16, 14, 36, 60, 114, 88, 158, 180, 394, 154, 932]  bad weight hist=[0, 0, 0, 5, 34, 89, 158, 186, 228, 186, 158, 89, 34, 5, 0, 0, 0]

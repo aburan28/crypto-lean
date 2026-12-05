@@ -1,0 +1,117 @@
+QFT n=2: G=8 rz=0 bound=0.00e+00 actual_err=4.04e-16 synth_time=0.00s stats={'G': 8, 'CNOT': 2, 'H': 2, 'SWAP': 1, 'T': 2, 'Tdg': 1}
+QFT n=3: G=278 rz=3 bound=1.43e-03 actual_err=1.38e-03 synth_time=1.29s stats={'G': 278, 'CNOT': 6, 'H': 108, 'S': 54, 'SWAP': 1, 'T': 106, 'Tdg': 2, 'X': 1}
+QFT n=4: G=811 rz=9 bound=4.00e-03 actual_err=3.31e-03 synth_time=0.03s stats={'G': 811, 'CNOT': 12, 'H': 316, 'S': 162, 'SWAP': 2, 'T': 312, 'Tdg': 3, 'X': 4}
+QFT n=5: G=1589 rz=18 bound=6.86e-03 actual_err=5.03e-03 synth_time=0.25s stats={'G': 1589, 'CNOT': 20, 'H': 623, 'S': 319, 'SWAP': 2, 'T': 614, 'Tdg': 4, 'X': 7}
+QFT n=6: G=2609 rz=30 bound=1.11e-02 actual_err=6.80e-03 synth_time=0.04s stats={'G': 2609, 'CNOT': 30, 'H': 1026, 'S': 522, 'SWAP': 3, 'T': 1012, 'Tdg': 5, 'X': 11}
+QFT n=7: G=3883 rz=45 bound=1.67e-02 actual_err=7.89e-03 synth_time=0.02s stats={'G': 3883, 'CNOT': 42, 'H': 1534, 'S': 771, 'SWAP': 3, 'T': 1512, 'Tdg': 6, 'X': 15}
+QFT n=8: G=5417 rz=63 bound=2.37e-02 actual_err=9.48e-03 synth_time=0.14s stats={'G': 5417, 'CNOT': 56, 'H': 2144, 'S': 1072, 'SWAP': 4, 'T': 2114, 'Tdg': 7, 'X': 20}
+QFT n=9: G=7176 rz=84 bound=3.20e-02 actual_err=nan synth_time=0.02s stats={'G': 7176, 'CNOT': 72, 'H': 2844, 'S': 1417, 'SWAP': 4, 'T': 2806, 'Tdg': 8, 'X': 25}
+QFT n=10: G=9216 rz=108 bound=4.13e-02 actual_err=nan synth_time=0.05s stats={'G': 9216, 'CNOT': 90, 'H': 3655, 'S': 1819, 'SWAP': 5, 'T': 3606, 'Tdg': 9, 'X': 32}
+QFT n=11: G=11550 rz=135 bound=5.13e-02 actual_err=nan synth_time=0.13s stats={'G': 11550, 'CNOT': 110, 'H': 4583, 'S': 2283, 'SWAP': 5, 'T': 4520, 'Tdg': 10, 'X': 39}
+QFT n=12: G=13887 rz=165 bound=6.24e-02 actual_err=nan synth_time=0.10s stats={'G': 13887, 'CNOT': 132, 'H': 5511, 'S': 2747, 'SWAP': 6, 'T': 5434, 'Tdg': 11, 'X': 46}
+IQFT n=4: G=824 err=3.20e-03 bound=3.72e-03
+IQFT n=5: G=1606 err=4.97e-03 bound=6.30e-03
+IQFT n=7: G=3916 err=8.40e-03 bound=1.56e-02
+Traceback (most recent call last):
+  File "<stdin>", line 31, in <module>
+  File "/Volumes/SSD990/llm/tmp/opencode/p-vs-bqp/exp/e2/code/circuits.py", line 37, in simulate_classical
+    for name, qs in gates:
+        ^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 1)
+  FAIL 9 2 1 10 2 [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 9 1
+  FAIL 9 2 5 4 5 [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1] 0 5
+  FAIL 9 2 123 14 8 [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] 9 123
+  FAIL 9 2 255 14 8 [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] 9 255
+  FAIL 9 2 37 10 2 [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 9 37
+  FAIL 9 2 128 4 4 [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 9 128
+Shor N=9 a=2: n=4 qubits=29 modexp Toffoli-level: {'G': 12293, 'CNOT': 9376, 'H': 8, 'TOFF': 2522, 'X': 387}  classical-check=FAIL
+  FAIL 15 7 1 11 7 [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0] 15 1
+  FAIL 15 7 5 7 7 [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1] 15 5
+  FAIL 15 7 123 13 13 [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] 15 123
+  FAIL 15 7 255 13 13 [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] 15 255
+  FAIL 15 7 37 11 7 [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0] 15 37
+  FAIL 15 7 128 8 1 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 15 128
+Shor N=15 a=7: n=4 qubits=29 modexp Toffoli-level: {'G': 12749, 'CNOT': 9632, 'H': 8, 'TOFF': 2464, 'X': 645}  classical-check=FAIL
+  FAIL 15 2 1 1 2 [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 15 1
+  FAIL 15 2 5 2 2 [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0] 15 5
+  FAIL 15 2 123 8 8 [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 15 123
+  FAIL 15 2 255 8 8 [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 15 255
+  FAIL 15 2 37 1 2 [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 15 37
+  FAIL 15 2 128 8 1 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 15 128
+Shor N=15 a=2: n=4 qubits=29 modexp Toffoli-level: {'G': 12717, 'CNOT': 9632, 'H': 8, 'TOFF': 2432, 'X': 645}  classical-check=FAIL
+  FAIL 21 2 1 31 2 [1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] 0 1
+  FAIL 21 2 5 4 11 [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 21 5
+  FAIL 21 2 123 18 8 [0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 0 123
+  FAIL 21 2 1023 18 8 [0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 0 1023
+  FAIL 21 2 37 31 2 [1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] 0 37
+  FAIL 21 2 512 30 4 [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 0 512
+Shor N=21 a=2: n=5 qubits=36 modexp Toffoli-level: {'G': 24644, 'CNOT': 18950, 'H': 10, 'TOFF': 4880, 'X': 804}  classical-check=FAIL
+  FAIL 35 3 1 36 3 [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 35 1
+  FAIL 35 3 5 30 33 [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 35 5
+  FAIL 35 3 123 22 27 [0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 0 123
+  FAIL 35 3 4095 22 27 [0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 0 4095
+  FAIL 35 3 37 36 3 [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 35 37
+  FAIL 35 3 2048 8 16 [1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 35 2048
+Shor N=35 a=3: n=6 qubits=43 modexp Toffoli-level: {'G': 43080, 'CNOT': 33192, 'H': 12, 'TOFF': 8720, 'X': 1156}  classical-check=FAIL
+  FAIL 143 5 1 161 5 [1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] 143 1
+  FAIL 143 5 5 74 122 [1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 143 5
+  FAIL 143 5 123 157 125 [0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 0 123
+  FAIL 143 5 65535 182 34 [0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 0 65535
+  FAIL 143 5 37 47 135 [0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 143 37
+  FAIL 143 5 32768 150 92 [0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 143 32768
+Shor N=143 a=5: n=8 qubits=57 modexp Toffoli-level: {'G': 105276, 'CNOT': 81024, 'H': 16, 'TOFF': 21158, 'X': 3078}  classical-check=FAIL
+  FAIL 55 3 1 17 3 [1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] 55 1
+  FAIL 55 3 5 61 23 [1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 55 5
+  FAIL 55 3 123 30 27 [1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 55 123
+  FAIL 55 3 4095 28 12 [0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] 55 4095
+  FAIL 55 3 37 4 53 [0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] 0 37
+  FAIL 55 3 2048 63 16 [0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 55 2048
+Shor N=55 a=3: n=6 qubits=43 modexp Toffoli-level: {'G': 44330, 'CNOT': 33768, 'H': 12, 'TOFF': 8816, 'X': 1734}  classical-check=FAIL
+Shor N=9: Clifford+T total G=53057 modexp_G=47601 n_qubits=29 build_time=2.3s stats={'G': 53057, 'CNOT': 24564, 'H': 7196, 'S': 1106, 'SWAP': 4, 'T': 12195, 'Tdg': 7580, 'X': 412}
+Shor N=15: Clifford+T total G=52701 modexp_G=47245 n_qubits=29 build_time=0.0s stats={'G': 52701, 'CNOT': 24472, 'H': 7080, 'S': 1106, 'SWAP': 4, 'T': 11963, 'Tdg': 7406, 'X': 670}
+Shor N=21: Clifford+T total G=102234 modexp_G=92964 n_qubits=36 build_time=0.2s stats={'G': 102234, 'CNOT': 48320, 'H': 13425, 'S': 1865, 'SWAP': 5, 'T': 23117, 'Tdg': 14658, 'X': 844}
+Shor N=35: Clifford+T total G=179119 modexp_G=165160 n_qubits=43 build_time=0.3s stats={'G': 179119, 'CNOT': 85644, 'H': 22963, 'S': 2809, 'SWAP': 6, 'T': 40303, 'Tdg': 26182, 'X': 1212}
+plain_add n=3 exhaustive: bad = 59
+  mod_add bad 5 0 1 2 0 0 0 5
+  mod_add bad 5 0 2 4 0 0 0 5
+  mod_add bad 5 0 3 8 0 0 1 0
+mod_add n=3 exhaustive: bad = 97 of 110 ; mod_add gates: {'G': 136, 'CNOT': 106, 'TOFF': 25, 'X': 5}
+Traceback (most recent call last):
+  File "<stdin>", line 50, in <module>
+  File "<stdin>", line 5, in reg_bits
+  File "<stdin>", line 5, in <genexpr>
+ValueError: negative shift count
+plain_add n=3 exhaustive: bad = 0 of 64; gates {'G': 21, 'CNOT': 16, 'TOFF': 5}
+mod_add n=3 exhaustive: bad = 0 of 110 ; mod_add gates: {'G': 136, 'CNOT': 106, 'TOFF': 25, 'X': 5}
+  cm bad 1 1 0 15 [0, 1, 0] 1 5
+  cm bad 1 1 1 9 [0, 1, 0] 1 5
+  cm bad 1 1 2 7 [0, 1, 0] 1 5
+  cm bad 1 1 3 10 [0, 1, 0] 0 0
+  cm bad 1 1 4 4 [0, 1, 0] 0 0
+  cm bad 2 1 0 15 [0, 1, 0] 1 5
+  cm bad 2 1 1 6 [0, 1, 0] 1 5
+  cm bad 2 1 2 0 [0, 1, 0] 1 5
+  cm bad 2 1 3 10 [0, 1, 0] 1 5
+  cm bad 2 1 4 10 [0, 1, 0] 1 5
+  cm bad 3 1 0 15 [0, 1, 0] 1 5
+  cm bad 3 1 1 15 [0, 1, 0] 0 0
+  cm bad 3 1 2 13 [0, 1, 0] 0 0
+  cm bad 3 1 3 12 [0, 1, 0] 0 0
+  cm bad 3 1 4 13 [0, 1, 0] 1 5
+  cm bad 4 1 0 15 [0, 1, 0] 1 5
+  cm bad 4 1 1 0 [0, 1, 0] 1 5
+  cm bad 4 1 2 14 [0, 1, 0] 1 5
+  cm bad 4 1 3 8 [0, 1, 0] 1 5
+  cm bad 4 1 4 12 [0, 1, 0] 1 5
+controlled_mult n=3 N=5: bad = 20 ; gates: {'G': 416, 'CNOT': 312, 'TOFF': 86, 'X': 18}
+  FAIL 9 2 1000 7 7 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 9 232
+Shor N=9 a=2: n=4 qubits=29 modexp Toffoli-level: {'G': 12293, 'CNOT': 9376, 'H': 8, 'TOFF': 2522, 'X': 387}  classical-check=FAIL
+  FAIL 15 7 1000 1 1 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 15 232
+Shor N=15 a=7: n=4 qubits=29 modexp Toffoli-level: {'G': 12621, 'CNOT': 9632, 'H': 8, 'TOFF': 2464, 'X': 517}  classical-check=FAIL
+  FAIL 15 2 1000 1 1 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 15 232
+Shor N=15 a=2: n=4 qubits=29 modexp Toffoli-level: {'G': 12589, 'CNOT': 9632, 'H': 8, 'TOFF': 2432, 'X': 517}  classical-check=FAIL
+Shor N=21 a=2: n=5 qubits=36 modexp Toffoli-level: {'G': 24544, 'CNOT': 18950, 'H': 10, 'TOFF': 4880, 'X': 704}  classical-check=OK
+Shor N=35 a=3: n=6 qubits=43 modexp Toffoli-level: {'G': 42936, 'CNOT': 33192, 'H': 12, 'TOFF': 8720, 'X': 1012}  classical-check=OK
+Shor N=55 a=3: n=6 qubits=43 modexp Toffoli-level: {'G': 43898, 'CNOT': 33768, 'H': 12, 'TOFF': 8816, 'X': 1302}  classical-check=OK
+Shor N=143 a=5: n=8 qubits=57 modexp Toffoli-level: {'G': 104508, 'CNOT': 81024, 'H': 16, 'TOFF': 21158, 'X': 2310}  classical-check=OK
+Shor N=323 a=2: n=9 qubits=64 modexp Toffoli-level: {'G': 148203, 'CNOT': 115182, 'H': 18, 'TOFF': 30406, 'X': 2597}  classical-check=OK
