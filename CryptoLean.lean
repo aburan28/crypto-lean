@@ -19,6 +19,7 @@ import CryptoLean.Curve.Twists
 import CryptoLean.Group.CoprimeTransport
 import CryptoLean.Group.CyclicEncoding
 import CryptoLean.Group.CyclicTwists
+import CryptoLean.Group.SeparationCore
 import CryptoLean.Group.RhoCollision
 import CryptoLean.Group.Torsion
 import CryptoLean.Group.SingleRelation
