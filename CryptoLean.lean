@@ -12,6 +12,7 @@ import CryptoLean.Curve.K163ScalarCertificate
 import CryptoLean.Curve.QuadraticNormTransport
 import CryptoLean.Curve.Identities
 import CryptoLean.Curve.LineIncidence
+import CryptoLean.Curve.BaseFieldPoints
 import CryptoLean.Curve.CharacterCarry
 import CryptoLean.Curve.SubfieldTwists
 import CryptoLean.Curve.TorsionDepth
