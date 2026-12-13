@@ -36,6 +36,7 @@ import CryptoLean.Polynomial.NormCharts
 import CryptoLean.Polynomial.ProjectiveProducts
 import CryptoLean.Polynomial.EllipticMaps
 import CryptoLean.Polynomial.InterpolationKernels
+import CryptoLean.Polynomial.VanishingMorphism
 import CryptoLean.Curve.CenteredCompletion
 import CryptoLean.Polynomial.ProjectiveVelu
 import CryptoLean.Polynomial.RetainedRemainder
