@@ -1,0 +1,213 @@
+{
+ "N": 16,
+ "K": 3,
+ "m": 3,
+ "T": 12,
+ "p_by_weight": [
+  0.0,
+  0.9365888827912232,
+  0.9060581332305446,
+  0.8226688536915912,
+  0.822021484375,
+  0.8783260359092206,
+  0.9137109116418287,
+  0.9107433717370998,
+  0.875,
+  0.8307988269144868,
+  0.8261603518621996,
+  0.8716138968842746,
+  0.916259765625,
+  0.9158670590886164,
+  0.8377556198975071,
+  0.7826682011194106,
+  1.0
+ ],
+ "instances": [
+  {
+   "eps": 0.1,
+   "delta": 0.1,
+   "rule": "max",
+   "v0": 0.0005000000000000001,
+   "max_depth": 16,
+   "n_leaves": 22413,
+   "density": 0.0,
+   "n_bad": 0,
+   "density_err_vs_f": 0.0,
+   "n_err_vs_f": 0,
+   "budget_K_theorem": 2.8179280429055966e+35,
+   "min_infmax_over_w0": 9.491385043404248e+16,
+   "query_order_root": [
+    13,
+    14,
+    6,
+    12,
+    15,
+    5,
+    11,
+    10,
+    4,
+    0,
+    1,
+    2,
+    3,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "eps": 0.1,
+   "delta": 0.1,
+   "rule": "maxord",
+   "v0": 0.0005000000000000001,
+   "max_depth": 16,
+   "n_leaves": 22413,
+   "density": 0.0,
+   "n_bad": 0,
+   "density_err_vs_f": 0.0,
+   "n_err_vs_f": 0,
+   "budget_K_theorem": 2.8179280429055966e+35,
+   "min_infmax_over_w0": 9.491385043404248e+16,
+   "query_order_root": [
+    2,
+    11,
+    6,
+    8,
+    7,
+    4,
+    10,
+    13,
+    5,
+    15,
+    12,
+    9,
+    1,
+    14,
+    3,
+    0
+   ]
+  },
+  {
+   "eps": 0.1,
+   "delta": 0.1,
+   "rule": "first",
+   "v0": 0.0005000000000000001,
+   "max_depth": 16,
+   "n_leaves": 22413,
+   "density": 0.0,
+   "n_bad": 0,
+   "density_err_vs_f": 0.0,
+   "n_err_vs_f": 0,
+   "budget_K_theorem": 2.8179280429055966e+35,
+   "min_infmax_over_w0": 9.491385043404248e+16,
+   "query_order_root": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "eps": 0.2,
+   "delta": 0.1,
+   "rule": "max",
+   "v0": 0.0020000000000000005,
+   "max_depth": 0,
+   "n_leaves": 1,
+   "density": 1.52587890625e-05,
+   "n_bad": 1,
+   "density_err_vs_f": 1.52587890625e-05,
+   "n_err_vs_f": 1,
+   "budget_K_theorem": 1.719926783999998e+31,
+   "min_infmax_over_w0": null,
+   "query_order_root": []
+  },
+  {
+   "eps": 0.1,
+   "delta": 0.5,
+   "rule": "max",
+   "v0": 0.0025000000000000005,
+   "max_depth": 0,
+   "n_leaves": 1,
+   "density": 3.0517578125e-05,
+   "n_bad": 2,
+   "density_err_vs_f": 1.52587890625e-05,
+   "n_err_vs_f": 1,
+   "budget_K_theorem": 7.21389578983833e+29,
+   "min_infmax_over_w0": null,
+   "query_order_root": []
+  }
+ ],
+ "analyses": [
+  {
+   "rule": "max",
+   "eps": 0.1,
+   "delta": 0.1,
+   "bad_leaf_description": [],
+   "n_leaves_with_bad": 0
+  },
+  {
+   "rule": "maxord",
+   "eps": 0.1,
+   "delta": 0.1,
+   "bad_leaf_description": [],
+   "n_leaves_with_bad": 0
+  },
+  {
+   "rule": "first",
+   "eps": 0.1,
+   "delta": 0.1,
+   "bad_leaf_description": [],
+   "n_leaves_with_bad": 0
+  },
+  {
+   "rule": "max",
+   "eps": 0.2,
+   "delta": 0.1,
+   "bad_leaf_description": [
+    {
+     "fixed": {},
+     "size": 65536,
+     "bad": 1,
+     "bad_weights": [
+      0
+     ],
+     "mean": 0.8718282654881477,
+     "var": 0.0012122093231965447
+    }
+   ],
+   "n_leaves_with_bad": 1
+  },
+  {
+   "rule": "max",
+   "eps": 0.1,
+   "delta": 0.5,
+   "bad_leaf_description": [
+    {
+     "fixed": {},
+     "size": 65536,
+     "bad": 2,
+     "bad_weights": [
+      0,
+      16
+     ],
+     "mean": 0.8718282654881477,
+     "var": 0.0012122093231965447
+    }
+   ],
+   "n_leaves_with_bad": 1
+  }
+ ]
+}

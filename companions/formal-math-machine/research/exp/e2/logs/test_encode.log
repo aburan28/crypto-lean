@@ -1,0 +1,5 @@
+tiny random circuits, lean encoding: 318 circuits x 8 values of r (max nvars 22; 82 skipped for size); brute-force #SAT == direct path count AND exact ZW amplitude == exact state-vector amplitude; mismatches = 0
+Traceback (most recent call last):
+  File "<stdin>", line 49, in <module>
+  File "<stdin>", line 8, in brute_count
+AssertionError: 28

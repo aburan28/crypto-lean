@@ -1,0 +1,20 @@
+# lake env lean tools/lean/PrintAxioms.lean -- recorded (UTC): 2026-12-05T04:15:06Z
+# toolchain leanprover/lean4:v4.34.1; Mathlib ; anthropics/formal-math 6bb031d
+'Crypto.Complexity.P_subset_BPP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.BPP_subset_BQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.polyTime_subset_polySpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.P_subset_PSPACE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.PolyTime.onAllAnswers_subset_onTrueAnswers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Crypto.Complexity.PolySpace.onAllAnswers_subset_onTrueAnswers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Crypto.Complexity.exists_spelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.QCirc.sum_outProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Prog.space_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.gate_mem_unitaryGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.callCost_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.qubitsWithin_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crypto.Complexity.uses_time_for_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+# audit exit: 0

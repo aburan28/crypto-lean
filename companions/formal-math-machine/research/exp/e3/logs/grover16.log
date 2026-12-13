@@ -1,0 +1,12 @@
+K=3 m=3 T=m(K+1)=12 min p(w>=1)=0.7827 p(0)=0.0 p(1)=0.9366 p(2)=0.9366
+  eps=0.1 delta=0.1 rule=max    depth=16 leaves=22413 |B|=0 dens=0 err_vs_f=0 K_thm=2.82e+35
+      leaves with bad inputs: 0; first: []
+  eps=0.1 delta=0.1 rule=maxord depth=16 leaves=22413 |B|=0 dens=0 err_vs_f=0 K_thm=2.82e+35
+      leaves with bad inputs: 0; first: []
+  eps=0.1 delta=0.1 rule=first  depth=16 leaves=22413 |B|=0 dens=0 err_vs_f=0 K_thm=2.82e+35
+      leaves with bad inputs: 0; first: []
+  eps=0.2 delta=0.1 rule=max    depth=0 leaves=1 |B|=1 dens=1.526e-05 err_vs_f=1.526e-05 K_thm=1.72e+31
+      leaves with bad inputs: 1; first: [{'fixed': {}, 'size': 65536, 'bad': 1, 'bad_weights': [0], 'mean': 0.8718282654881477, 'var': 0.0012122093231965447}]
+  eps=0.1 delta=0.5 rule=max    depth=0 leaves=1 |B|=2 dens=3.052e-05 err_vs_f=1.526e-05 K_thm=7.21e+29
+      leaves with bad inputs: 1; first: [{'fixed': {}, 'size': 65536, 'bad': 2, 'bad_weights': [0, 16], 'mean': 0.8718282654881477, 'var': 0.0012122093231965447}]
+done

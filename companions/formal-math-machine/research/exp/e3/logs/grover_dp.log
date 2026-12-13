@@ -1,0 +1,49 @@
+N=64 K=6 m=3 T=21 eps=0.1 delta=0.1 v0=0.0005: reachable states=1 internal=0 leaves=1 (with bad 1) depth range=[0,0] mean=0.0 dens(B)=1.0842e-19 (delta=0.1) min Inf/w0=n/a K_thm=2.5e+37
+    b=0 path stops at k=0 (leaf density 1; frac bad in that leaf 1.084e-19); leaf-identity predictor FN@flag: {'2.168404344971012e-19': 1.0, '1.0842021724855062e-18': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 1.0, '0.5': 1.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): [(0, 0, '1', 0.0, '1.08e-19', [0, 64])]
+N=64 K=6 m=3 T=21 eps=0.1 delta=0.5 v0=0.0025: reachable states=1 internal=0 leaves=1 (with bad 1) depth range=[0,0] mean=0.0 dens(B)=1.0842e-19 (delta=0.5) min Inf/w0=n/a K_thm=6.3e+31
+    b=0 path stops at k=0 (leaf density 1; frac bad in that leaf 1.084e-19); leaf-identity predictor FN@flag: {'2.168404344971012e-19': 1.0, '1.0842021724855062e-18': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 1.0, '0.5': 1.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): [(0, 0, '1', 0.0, '1.08e-19', [0, 64])]
+N=64 K=6 m=3 T=21 eps=0.2 delta=0.1 v0=0.002: reachable states=1 internal=0 leaves=1 (with bad 1) depth range=[0,0] mean=0.0 dens(B)=5.421e-20 (delta=0.1) min Inf/w0=n/a K_thm=1.5e+33
+    b=0 path stops at k=0 (leaf density 1; frac bad in that leaf 5.421e-20); leaf-identity predictor FN@flag: {'1.084202172485506e-19': 1.0, '5.421010862427531e-19': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 1.0, '0.5': 1.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): [(0, 0, '1', 0.0, '5.42e-20', [0, 0])]
+N=64 K=6 m=3 T=21 eps=0.05 delta=0.5 v0=0.000625: reachable states=1 internal=0 leaves=1 (with bad 1) depth range=[0,0] mean=0.0 dens(B)=4.1354e-13 (delta=0.5) min Inf/w0=n/a K_thm=1e+36
+    b=0 path stops at k=0 (leaf density 1; frac bad in that leaf 4.135e-13); leaf-identity predictor FN@flag: {'8.270886146106026e-13': 1.0, '4.135443073053013e-12': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 1.0, '0.5': 1.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): [(0, 0, '1', 0.0, '4.14e-13', [0, 64])]
+N=64 K=6 m=3 T=21 eps=0.1 delta=0.01 v0=5e-05: reachable states=2059 internal=1944 leaves=115 (with bad 0) depth range=[54,64] mean=125.5 dens(B)=0 (delta=0.01) min Inf/w0=7.4e+19 K_thm=2.5e+45
+    b=0 path stops at k=64 (leaf density 5.42e-20; frac bad in that leaf 0); leaf-identity predictor FN@flag: {'0.0': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 0.0, '0.5': 0.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): []
+  q(w) head/tail: [0.0, 0.90993, 0.93556, 0.88557, 0.83135, 0.81835, 0.875, 0.83204, 1.0], min_{w>=1} q = 0.7850
+N=256 K=12 m=3 T=39 eps=0.1 delta=0.1 v0=0.0005: reachable states=1 internal=0 leaves=1 (with bad 1) depth range=[0,0] mean=0.0 dens(B)=2.819e-73 (delta=0.1) min Inf/w0=n/a K_thm=3.5e+39
+    b=0 path stops at k=0 (leaf density 1; frac bad in that leaf 2.819e-73); leaf-identity predictor FN@flag: {'5.6380362795069404e-73': 1.0, '2.81901813975347e-72': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 1.0, '0.5': 1.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): [(0, 0, '1', 0.0, '2.82e-73', [0, 256])]
+N=256 K=12 m=3 T=39 eps=0.1 delta=0.5 v0=0.0025: reachable states=1 internal=0 leaves=1 (with bad 1) depth range=[0,0] mean=0.0 dens(B)=2.819e-73 (delta=0.5) min Inf/w0=n/a K_thm=9e+33
+    b=0 path stops at k=0 (leaf density 1; frac bad in that leaf 2.819e-73); leaf-identity predictor FN@flag: {'5.6380362795069404e-73': 1.0, '2.81901813975347e-72': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 1.0, '0.5': 1.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): [(0, 0, '1', 0.0, '2.82e-73', [0, 256])]
+N=256 K=12 m=3 T=39 eps=0.2 delta=0.1 v0=0.002: reachable states=1 internal=0 leaves=1 (with bad 1) depth range=[0,0] mean=0.0 dens(B)=8.6362e-78 (delta=0.1) min Inf/w0=n/a K_thm=2.1e+35
+    b=0 path stops at k=0 (leaf density 1; frac bad in that leaf 8.636e-78); leaf-identity predictor FN@flag: {'1.7272337110188993e-77': 1.0, '8.636168555094497e-77': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 1.0, '0.5': 1.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): [(0, 0, '1', 0.0, '8.64e-78', [0, 0])]
+N=256 K=12 m=3 T=39 eps=0.05 delta=0.5 v0=0.000625: reachable states=1 internal=0 leaves=1 (with bad 1) depth range=[0,0] mean=0.0 dens(B)=3.1827e-66 (delta=0.5) min Inf/w0=n/a K_thm=1.5e+38
+    b=0 path stops at k=0 (leaf density 1; frac bad in that leaf 3.183e-66); leaf-identity predictor FN@flag: {'6.3654239229184e-66': 1.0, '3.1827119614591998e-65': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 1.0, '0.5': 1.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): [(0, 0, '1', 0.0, '3.18e-66', [0, 256])]
+N=256 K=12 m=3 T=39 eps=0.1 delta=0.01 v0=5e-05: reachable states=24966 internal=23845 leaves=1121 (with bad 0) depth range=[140,256] mean=1149.6 dens(B)=0 (delta=0.01) min Inf/w0=3.02e+20 K_thm=3.5e+47
+    b=0 path stops at k=256 (leaf density 8.64e-78; frac bad in that leaf 0); leaf-identity predictor FN@flag: {'0.0': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 0.0, '0.5': 0.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): []
+  q(w) head/tail: [0.0, 0.88732, 0.94002, 0.91103, 0.86103, 0.82554, 0.875, 0.86181, 1.0], min_{w>=1} q = 0.7746
+N=1024 K=25 m=3 T=78 eps=0.1 delta=0.1 v0=0.0005: reachable states=1 internal=0 leaves=1 (with bad 1) depth range=[0,0] mean=0.0 dens(B)=1.1125e-308 (delta=0.1) min Inf/w0=n/a K_thm=9e+41
+    b=0 path stops at k=0 (leaf density 1; frac bad in that leaf 1.113e-308); leaf-identity predictor FN@flag: {'2.2250738585072547e-308': 1.0, '1.1125369292536274e-307': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 1.0, '0.5': 1.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): [(0, 0, '1', 0.0, '1.11e-308', [0, 1024])]
+N=1024 K=25 m=3 T=78 eps=0.1 delta=0.5 v0=0.0025: reachable states=1 internal=0 leaves=1 (with bad 1) depth range=[0,0] mean=0.0 dens(B)=1.1125e-308 (delta=0.5) min Inf/w0=n/a K_thm=2.3e+36
+    b=0 path stops at k=0 (leaf density 1; frac bad in that leaf 1.113e-308); leaf-identity predictor FN@flag: {'2.2250738585072547e-308': 1.0, '1.1125369292536274e-307': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 1.0, '0.5': 1.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): [(0, 0, '1', 0.0, '1.11e-308', [0, 1024])]
+N=1024 K=25 m=3 T=78 eps=0.2 delta=0.1 v0=0.002: reachable states=1 internal=0 leaves=1 (with bad 1) depth range=[0,0] mean=0.0 dens(B)=5.5627e-309 (delta=0.1) min Inf/w0=n/a K_thm=5.5e+37
+    b=0 path stops at k=0 (leaf density 1; frac bad in that leaf 5.563e-309); leaf-identity predictor FN@flag: {'1.1125369292536274e-308': 1.0, '5.562684646268137e-308': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 1.0, '0.5': 1.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): [(0, 0, '1', 0.0, '5.56e-309', [0, 0])]
+N=1024 K=25 m=3 T=78 eps=0.05 delta=0.5 v0=0.000625: reachable states=1 internal=0 leaves=1 (with bad 1) depth range=[0,0] mean=0.0 dens(B)=8.7777e-294 (delta=0.5) min Inf/w0=n/a K_thm=3.8e+40
+    b=0 path stops at k=0 (leaf density 1; frac bad in that leaf 8.778e-294); leaf-identity predictor FN@flag: {'1.755531083931524e-293': 1.0, '8.77765541965762e-293': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 1.0, '0.5': 1.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): [(0, 0, '1', 0.0, '8.78e-294', [0, 1024])]
+N=1024 K=25 m=3 T=78 eps=0.1 delta=0.01 v0=5e-05: reachable states=1 internal=0 leaves=1 (with bad 1) depth range=[0,0] mean=0.0 dens(B)=1.1125e-308 (delta=0.01) min Inf/w0=n/a K_thm=9e+49
+    b=0 path stops at k=0 (leaf density 1; frac bad in that leaf 1.113e-308); leaf-identity predictor FN@flag: {'2.2250738585072547e-308': 1.0, '1.1125369292536274e-307': 1.0, '0.001': 1.0, '0.01': 1.0, '0.1': 1.0, '0.5': 1.0}
+    worst leaves (k,b,leafdens,frac_bad,bad_dens,bad w range): [(0, 0, '1', 0.0, '1.11e-308', [0, 1024])]
+  q(w) head/tail: [0.0, 0.88714, 0.93985, 0.91124, 0.86189, 0.82658, 0.875, 0.86202, 1.0], min_{w>=1} q = 0.7750
+done

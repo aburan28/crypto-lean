@@ -1,0 +1,6 @@
+build from scratch started 2026-12-05T04:14:38Z (companion and lattices build outputs deleted; Mathlib from cache)
+# lake build, from scratch, Mathlib from cache; 2 progress lines retained of 1995 jobs
+✔ [1993/1995] Built FormalMathMachine.Machine (10s)
+✔ [1994/1995] Built FormalMathMachine (6.1s)
+Build completed successfully (1995 jobs).
+=== lake exit: 0 at 2026-12-05T04:14:58Z

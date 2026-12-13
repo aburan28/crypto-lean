@@ -1,0 +1,47 @@
+N=16: promised inputs = 19 / 65536 = 0.000289917; promised with f=1: 18
+N=16: promised inputs = 28 / 65536 = 0.000427246 (brute-force recount 28); promised with f=1: 27 (brute-force recount 27); oracles with all four blocks linear: 256
+N=16: promised inputs = 28 / 65536 = 0.000427246 (brute-force recount 28); promised with f=1: 27 (brute-force recount 27); oracles with all four blocks linear: 256
+BV algorithm: exact on promised inputs (max |p - f| = 6.55e+04); circuit cross-check on 500 random inputs: max diff 6.55e+04
+{'N': 16, 'n_promised': 28, 'density_promised': 0.00042724609375, 'brute_force_recount': 28, 'n_promised_f1': 27, 'n_nonpromised': 65508, 'bv_exact_on_promised': 65535.0, 'circuit_crosscheck_maxdiff': 65535.0, 'n_nonpromised_p_gt_1_3': 65508, 'frac_nonpromised_p_gt_1_3': 0.99957275390625, 'frac_nonpromised_p_gt_1_3_among_nonpromised': 1.0, 'n_nonpromised_p_in_grey_zone': 0, 'n_nonpromised_p_eq_1': 65508}
+p histogram on non-promised: {'49152.0': 8182, '61440.0': 32768, '65536.0': 24558}
+  eps=0.1 delta=0.1 rule=max: v0=0.0005 rootvar=2.517e+07 depth=8 leaves=256 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=65509
+  eps=0.1 delta=0.1 rule=first: v0=0.0005 rootvar=2.517e+07 depth=8 leaves=256 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=65509
+  eps=0.2 delta=0.1 rule=max: v0=0.002 rootvar=2.517e+07 depth=8 leaves=256 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=65509
+  eps=0.2 delta=0.1 rule=first: v0=0.002 rootvar=2.517e+07 depth=8 leaves=256 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=65509
+  eps=0.1 delta=0.5 rule=max: v0=0.0025 rootvar=2.517e+07 depth=8 leaves=256 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=65509
+  eps=0.1 delta=0.5 rule=first: v0=0.0025 rootvar=2.517e+07 depth=8 leaves=256 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=65509
+  eps=0.3 delta=0.5 rule=max: v0=0.0225 rootvar=2.517e+07 depth=8 leaves=256 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=65509
+  eps=0.3 delta=0.5 rule=first: v0=0.0225 rootvar=2.517e+07 depth=8 leaves=256 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=65509
+  eps=0.4 delta=0.5 rule=max: v0=0.04 rootvar=2.517e+07 depth=8 leaves=256 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=65509
+  eps=0.4 delta=0.5 rule=first: v0=0.04 rootvar=2.517e+07 depth=8 leaves=256 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=65509
+done
+N=16: promised inputs = 28 / 65536 = 0.000427246 (brute-force recount 28); promised with f=1: 27 (brute-force recount 27); oracles with all four blocks linear: 256
+BV algorithm: exact on promised inputs (max |p - f| = 3); circuit cross-check on 500 random inputs: max diff 3.00e+00
+{'N': 16, 'n_promised': 28, 'density_promised': 0.00042724609375, 'brute_force_recount': 28, 'n_promised_f1': 27, 'n_nonpromised': 65508, 'bv_exact_on_promised': 3.0, 'circuit_crosscheck_maxdiff': 3.0, 'n_nonpromised_p_gt_1_3': 53244, 'frac_nonpromised_p_gt_1_3': 0.81243896484375, 'frac_nonpromised_p_gt_1_3_among_nonpromised': 0.812786224583257, 'n_nonpromised_p_in_grey_zone': 0, 'n_nonpromised_p_eq_1': 28668}
+p histogram on non-promised: {'0.0': 12264, '0.75': 8192, '0.9375': 16384, '1.0': 24576, '3.0': 1023, '4.0': 3069}
+  eps=0.1 delta=0.1 rule=max: v0=0.0005 rootvar=0.6768 depth=8 leaves=256 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=53269
+  eps=0.1 delta=0.1 rule=first: v0=0.0005 rootvar=0.6768 depth=8 leaves=256 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=53269
+  eps=0.2 delta=0.1 rule=max: v0=0.002 rootvar=0.6768 depth=8 leaves=212 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=53269
+  eps=0.2 delta=0.1 rule=first: v0=0.002 rootvar=0.6768 depth=8 leaves=192 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=53269
+  eps=0.1 delta=0.5 rule=max: v0=0.0025 rootvar=0.6768 depth=8 leaves=212 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=53269
+  eps=0.1 delta=0.5 rule=first: v0=0.0025 rootvar=0.6768 depth=8 leaves=192 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=53269
+  eps=0.3 delta=0.5 rule=max: v0=0.0225 rootvar=0.6768 depth=8 leaves=160 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=53269
+  eps=0.3 delta=0.5 rule=first: v0=0.0225 rootvar=0.6768 depth=8 leaves=136 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=53269
+  eps=0.4 delta=0.5 rule=max: v0=0.04 rootvar=0.6768 depth=8 leaves=160 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=53269
+  eps=0.4 delta=0.5 rule=first: v0=0.04 rootvar=0.6768 depth=8 leaves=136 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=53269
+done
+N=16: promised inputs = 28 / 65536 = 0.000427246 (brute-force recount 28); promised with f=1: 27 (brute-force recount 27); oracles with all four blocks linear: 256
+BV algorithm: exact on promised inputs (max |p - f| = 0); circuit cross-check on 500 random inputs: max diff 0.00e+00
+{'N': 16, 'n_promised': 28, 'density_promised': 0.00042724609375, 'brute_force_recount': 28, 'n_promised_f1': 27, 'n_nonpromised': 65508, 'bv_exact_on_promised': 0.0, 'circuit_crosscheck_maxdiff': 0.0, 'n_nonpromised_p_gt_1_3': 64485, 'frac_nonpromised_p_gt_1_3': 0.9839630126953125, 'frac_nonpromised_p_gt_1_3_among_nonpromised': 0.9843835867374977, 'n_nonpromised_p_in_grey_zone': 0, 'n_nonpromised_p_eq_1': 39909}
+p histogram on non-promised: {'0.0': 1023, '0.75': 8192, '0.9375': 16384, '1.0': 39909}
+  eps=0.1 delta=0.1 rule=max: v0=0.0005 rootvar=0.02051 depth=8 leaves=208 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=64485
+  eps=0.1 delta=0.1 rule=first: v0=0.0005 rootvar=0.02051 depth=8 leaves=166 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=64485
+  eps=0.2 delta=0.1 rule=max: v0=0.002 rootvar=0.02051 depth=8 leaves=100 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=64485
+  eps=0.2 delta=0.1 rule=first: v0=0.002 rootvar=0.02051 depth=8 leaves=102 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=64485
+  eps=0.1 delta=0.5 rule=max: v0=0.0025 rootvar=0.02051 depth=8 leaves=100 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=64485
+  eps=0.1 delta=0.5 rule=first: v0=0.0025 rootvar=0.02051 depth=8 leaves=102 |B|=0 dens=0 (promised 0, non-promised 0)  err vs total completion=64485
+  eps=0.3 delta=0.5 rule=max: v0=0.0225 rootvar=0.02051 depth=0 leaves=1 |B|=1024 dens=0.01562 (promised 1, non-promised 1023)  err vs total completion=65509
+  eps=0.3 delta=0.5 rule=first: v0=0.0225 rootvar=0.02051 depth=0 leaves=1 |B|=1024 dens=0.01562 (promised 1, non-promised 1023)  err vs total completion=65509
+  eps=0.4 delta=0.5 rule=max: v0=0.04 rootvar=0.02051 depth=0 leaves=1 |B|=1024 dens=0.01562 (promised 1, non-promised 1023)  err vs total completion=65509
+  eps=0.4 delta=0.5 rule=first: v0=0.04 rootvar=0.02051 depth=0 leaves=1 |B|=1024 dens=0.01562 (promised 1, non-promised 1023)  err vs total completion=65509
+done

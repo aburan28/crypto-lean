@@ -1,0 +1,32 @@
+# Companion to anthropics/formal-math, project `lattices`, file Challenge/Machine.lean.
+#
+# It restates, under the same names, the statements of that challenge sheet that
+# were proved in the P-versus-BQP session of 2026-12-04, and proves them from the
+# lattices definitions alone: nothing is imported from the lattices `proof/`
+# library, and the sorry-bearing `Challenge` module is not imported at all.
+#
+# This workspace is pinned to the toolchain and Mathlib revision of the lattices
+# project (Lean v4.34.1, Mathlib d13f23b7). It is a workspace of its own because
+# Lake builds every package of a workspace on one toolchain, and the root
+# CryptoLean workspace is on v4.35.0.
+#
+# The Mathlib PIN lives in lake-manifest.json as well; `rev` below is the exact
+# commit the manifest resolves.
+name = "FormalMathMachine"
+
+defaultTargets = ["FormalMathMachine"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[require]]
+name = "lattices"
+git = "https://github.com/anthropics/formal-math"
+rev = "6bb031d7ecd6f25331359cd20e5d4333f389da9b"
+subDir = "lattices"
+
+[[lean_lib]]
+name = "FormalMathMachine"
+globs = ["FormalMathMachine.*"]
