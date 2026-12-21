@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 set_option autoImplicit false
 
@@ -46,6 +47,7 @@ desk proofs.
 namespace CryptoLean.Polynomial.VanishingMorphism
 
 open _root_.Polynomial
+open scoped BigOperators
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
@@ -424,4 +426,302 @@ theorem normalFormZeroSet_card_le
           exact case_v_zero_card_le p a b u v D hdu hdv hne hD
     _ = 6 * D := by ring
 
-end CryptoLean.Polynomial.VanishingMorphism
+/-! ### Division step (recorded gap 1 of §9 of the note)
+
+`P ↦` its normal form `(u, v)` modulo the curve ideal `y² − c(x)`, with the
+degree bookkeeping `2·natDegree u ≤ 3D`, `2·natDegree v ≤ 3(D−1)`. This
+bridges `normalFormZeroSet_card_le` to Lemma 4 as stated for an arbitrary `P`
+of total degree `≤ D`: apply the division step to get `(u, v)`, then the
+counting theorem.
+
+Instance-gate note (lean-instance-gate skill, workspace trunk): the result is
+an instance of the monic-division normal form for `Polynomial (Polynomial
+(ZMod p))` over the monic `X² − C c`; it applies the existing Mathlib
+declarations `geom_sum_mul`, `natDegree_sum_le`, `natDegree_mul_le`,
+`natDegree_pow_le`, `monic_X_pow_sub_C` and `modByMonic` uniqueness rather
+than re-deriving them. Inheritance table: geometric-series identity ←
+`Algebra.geom_sum_mul`; degree-of-sum ← `Polynomial.natDegree_sum_le`;
+degree-of-product ← `Polynomial.natDegree_mul_le` / `natDegree_pow_le`;
+monicity ← `Polynomial.monic_X_pow_sub_C`. -/
+
+/-- The divisor `y² − c(x)` is monic of `natDegree` 2 in `y`. -/
+theorem curveIdeal_monic (p : ℕ) [hp : Fact p.Prime] (a b : ZMod p) :
+    (X ^ 2 - C (curvePoly p a b) : Polynomial (Polynomial (ZMod p))).Monic := by
+  show (X ^ 2 - C (curvePoly p a b)).leadingCoeff = 1
+  have hc3 : (curvePoly p a b).natDegree = 3 := curvePoly_natDegree p a b
+  have hCnd : (C (curvePoly p a b) : Polynomial (Polynomial (ZMod p))).natDegree = 0 := by
+    rw [natDegree_C]
+  have hXnd : (X ^ 2 : Polynomial (Polynomial (ZMod p))).natDegree = 2 := by
+    rw [natDegree_pow, natDegree_X]
+  have hlt : (C (curvePoly p a b) : Polynomial (Polynomial (ZMod p))).natDegree
+      < (X ^ 2 : Polynomial (Polynomial (ZMod p))).natDegree := by
+    rw [hCnd, hXnd]
+    decide
+  have hnd : (X ^ 2 - C (curvePoly p a b) : Polynomial (Polynomial (ZMod p))).natDegree = 2 := by
+    rw [natDegree_sub_eq_left_of_natDegree_lt hlt, hXnd]
+  rw [leadingCoeff, hnd, coeff_sub, coeff_X_pow, coeff_C]
+  simp
+
+/-- **Division step.** A polynomial `P` in `y` over `F_p[x]` whose every
+monomial `x^i y^j` has `i + j ≤ D` reduces modulo the monic `y² − c(x)` to a
+normal form `u(x) + v(x)·y` with `2·natDegree u ≤ 3D` and
+`2·natDegree v ≤ 3(D−1)`. Closes recorded gap 1 of the note §9. -/
+theorem normalForm_division_step (p : ℕ) [hp : Fact p.Prime] (a b : ZMod p)
+    (P : Polynomial (Polynomial (ZMod p))) (D : ℕ)
+    (hdeg : ∀ j : ℕ, j ≤ D → (P.coeff j).natDegree ≤ D - j)
+    (hzero : ∀ j : ℕ, D < j → P.coeff j = 0) :
+    ∃ u v : Polynomial (ZMod p),
+      2 * u.natDegree ≤ 3 * D ∧
+      2 * v.natDegree ≤ 3 * (D - 1) ∧
+      ∃ q : Polynomial (Polynomial (ZMod p)),
+        P = q * (X ^ 2 - C (curvePoly p a b)) + (C u + C v * X) := by
+  set c := curvePoly p a b with hcdef
+  have hc3 : c.natDegree = 3 := curvePoly_natDegree p a b
+  set u := (∑ k ∈ Finset.range (D / 2 + 1), P.coeff (2 * k) * c ^ k) with hudef
+  set v := (∑ k ∈ Finset.range ((D + 1) / 2), P.coeff (2 * k + 1) * c ^ k) with hvdef
+  use u, v
+  have hdu : 2 * u.natDegree ≤ 3 * D := by
+    have h1 : u.natDegree ≤ D + D / 2 := by
+      rw [hudef]
+      refine natDegree_sum_le_of_forall_le (Finset.range (D / 2 + 1))
+        (fun k => P.coeff (2 * k) * c ^ k) (fun k hk => ?_)
+      have hkD : 2 * k ≤ D := by
+        simp only [Finset.mem_range] at hk; omega
+      have hcoe : (P.coeff (2 * k)).natDegree ≤ D - 2 * k := hdeg (2 * k) hkD
+      have hkd : k ≤ D / 2 := by
+        simp only [Finset.mem_range] at hk; omega
+      calc (P.coeff (2 * k) * c ^ k).natDegree
+          ≤ (P.coeff (2 * k)).natDegree + (c ^ k).natDegree := natDegree_mul_le
+        _ ≤ (D - 2 * k) + k * c.natDegree := add_le_add hcoe natDegree_pow_le
+        _ = (D - 2 * k) + k * 3 := by rw [hc3]
+        _ ≤ D + D / 2 := by omega
+    omega
+  have hdv : 2 * v.natDegree ≤ 3 * (D - 1) := by
+    have h1 : v.natDegree ≤ D + (D - 1) / 2 - 1 := by
+      rw [hvdef]
+      refine natDegree_sum_le_of_forall_le (Finset.range ((D + 1) / 2))
+        (fun k => P.coeff (2 * k + 1) * c ^ k) (fun k hk => ?_)
+      have hkD : 2 * k + 1 ≤ D := by
+        simp only [Finset.mem_range] at hk; omega
+      have hcoe : (P.coeff (2 * k + 1)).natDegree ≤ D - (2 * k + 1) :=
+        hdeg (2 * k + 1) hkD
+      have hkd : k ≤ (D - 1) / 2 := by
+        simp only [Finset.mem_range] at hk; omega
+      calc (P.coeff (2 * k + 1) * c ^ k).natDegree
+          ≤ (P.coeff (2 * k + 1)).natDegree + (c ^ k).natDegree := natDegree_mul_le
+        _ ≤ (D - (2 * k + 1)) + k * c.natDegree := add_le_add hcoe natDegree_pow_le
+        _ = (D - (2 * k + 1)) + k * 3 := by rw [hc3]
+        _ ≤ D + (D - 1) / 2 - 1 := by omega
+    omega
+  -- geometric-series reduction of powers of y: X^(2k) = (X²−C c)·geom_k + (C c)^k
+  have hgeom : ∀ k : ℕ,
+      (X ^ (2 * k) : Polynomial (Polynomial (ZMod p)))
+        = (X ^ 2 - C c) * ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)
+          + (C c) ^ k := by
+    intro k
+    have hcm : Commute (X ^ 2 - C c) (C c : Polynomial (Polynomial (ZMod p))) :=
+      mul_comm _ _
+    have h1 := hcm.geom_sum₂_mul_add k
+    have h2 : (X ^ 2 - C c : Polynomial (Polynomial (ZMod p))) + C c = X ^ 2 := by simp
+    rw [h2] at h1
+    have h3 : (X ^ (2 * k) : Polynomial (Polynomial (ZMod p))) = (X ^ 2) ^ k := by
+      rw [pow_mul]
+    rw [h3]
+    linear_combination -h1
+  -- P expanded over the degree window
+  have hP : P = ∑ j ∈ Finset.range (D + 1), C (P.coeff j) * X ^ j := by
+    have hnd : P.natDegree ≤ D := by
+      by_cases hP0 : P = 0
+      · rw [hP0]; simp
+      · by_contra h
+        have hD : D < P.natDegree := by omega
+        have hcz : P.coeff P.natDegree = 0 := hzero P.natDegree hD
+        have hne : P.coeff P.natDegree ≠ 0 :=
+          (Polynomial.leadingCoeff_ne_zero.mpr hP0 : Polynomial.leadingCoeff P ≠ 0)
+        exact hne hcz
+    exact as_sum_range_C_mul_X_pow' P (by omega)
+  -- even/odd reindexing
+  have hsplit_even :
+      ∑ j ∈ (Finset.range (D + 1)).filter (fun j => j % 2 = 0), C (P.coeff j) * X ^ j
+        = ∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) * (X ^ 2) ^ k := by
+    apply Eq.symm
+    apply Finset.sum_bij (fun (k : ℕ) _ => 2 * k)
+    · intro k hk
+      simp only [Finset.mem_range] at hk
+      simp only [Finset.mem_filter, Finset.mem_range]
+      constructor <;> omega
+    · intro k1 _ k2 _ h
+      omega
+    · intro j hj
+      simp only [Finset.mem_filter, Finset.mem_range] at hj ⊢
+      use j / 2
+      constructor <;> omega
+    · intro k _
+      rw [show (X ^ (2 * k) : Polynomial (Polynomial (ZMod p))) = (X ^ 2) ^ k by
+            rw [pow_mul]]
+  have hsplit_odd :
+      ∑ j ∈ (Finset.range (D + 1)).filter (fun j => j % 2 = 1), C (P.coeff j) * X ^ j
+        = ∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) * (X ^ 2) ^ k * X := by
+    apply Eq.symm
+    apply Finset.sum_bij (fun (k : ℕ) _ => 2 * k + 1)
+    · intro k hk
+      simp only [Finset.mem_range] at hk
+      simp only [Finset.mem_filter, Finset.mem_range]
+      constructor <;> omega
+    · intro k1 _ k2 _ h
+      omega
+    · intro j hj
+      simp only [Finset.mem_filter, Finset.mem_range] at hj ⊢
+      use (j - 1) / 2
+      constructor <;> omega
+    · intro k _
+      rw [show (X ^ (2 * k + 1) : Polynomial (Polynomial (ZMod p))) = (X ^ 2) ^ k * X by
+            rw [pow_add, pow_mul, pow_one]]
+      ring
+  have hfilter :
+      ∑ j ∈ Finset.range (D + 1), C (P.coeff j) * X ^ j
+        = ∑ j ∈ (Finset.range (D + 1)).filter (fun j => j % 2 = 0), C (P.coeff j) * X ^ j
+          + ∑ j ∈ (Finset.range (D + 1)).filter (fun j => j % 2 = 1), C (P.coeff j) * X ^ j := by
+    have hpart : (Finset.range (D + 1)).filter (fun j => j % 2 = 0) ∪
+        (Finset.range (D + 1)).filter (fun j => j % 2 = 1) = Finset.range (D + 1) := by
+      ext j
+      simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_range]
+      constructor
+      · rintro (⟨h, -⟩ | ⟨h, -⟩) <;> exact h
+      · intro h
+        rcases Nat.mod_two_eq_zero_or_one j with h0 | h0
+        · exact Or.inl ⟨h, h0⟩
+        · exact Or.inr ⟨h, h0⟩
+    have hdj : Disjoint
+        ((Finset.range (D + 1)).filter (fun j => j % 2 = 0))
+        ((Finset.range (D + 1)).filter (fun j => j % 2 = 1)) := by
+      apply Finset.disjoint_left.mpr
+      intro j hj1 hj2
+      simp only [Finset.mem_filter] at hj1 hj2
+      omega
+    rw [← Finset.sum_union hdj, hpart]
+  -- even part: ∑ C(coeff)·(X²)^k = (X²−C c)·∑ C(coeff)·geom_k + ∑ C(coeff)·(C c)^k
+  have hEqven : (∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) * (X ^ 2) ^ k)
+      = (X ^ 2 - C c) * ∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) *
+            ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)
+        + ∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) * (C c) ^ k := by
+    calc (∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) * (X ^ 2) ^ k)
+        = ∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) *
+            ((X ^ 2 - C c) * ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)
+              + (C c) ^ k) := by
+            apply Finset.sum_congr rfl
+            intro k _
+            rw [← pow_mul, hgeom k]
+      _ = ∑ k ∈ Finset.range (D / 2 + 1),
+            (C (P.coeff (2 * k)) * ((X ^ 2 - C c) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i))
+              + C (P.coeff (2 * k)) * (C c) ^ k) := by
+            apply Finset.sum_congr rfl; intro k _; ring
+      _ = ∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) * ((X ^ 2 - C c) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i))
+            + ∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) * (C c) ^ k := by
+            rw [Finset.sum_add_distrib]
+      _ = (X ^ 2 - C c) * ∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)
+            + ∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) * (C c) ^ k := by
+            have hpull : ∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) * ((X ^ 2 - C c) *
+                  ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i))
+                = (X ^ 2 - C c) * ∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) *
+                    ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i) := by
+              rw [Finset.mul_sum]
+              apply Finset.sum_congr rfl
+              intro k _
+              ring
+            rw [hpull]
+  -- odd part: ∑ C(coeff)·(X²)^k·X = (X²−C c)·(∑ C(coeff)·geom_k)·X + ∑ C(coeff)·(C c)^k·X
+  have hEqodd : (∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) * (X ^ 2) ^ k * X)
+      = (X ^ 2 - C c) * (∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) *
+            ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)) * X
+        + ∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) * (C c) ^ k * X := by
+    calc (∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) * (X ^ 2) ^ k * X)
+        = ∑ k ∈ Finset.range ((D + 1) / 2),
+            (C (P.coeff (2 * k + 1)) * ((X ^ 2 - C c) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)
+              + (C c) ^ k)) * X := by
+            apply Finset.sum_congr rfl
+            intro k _
+            rw [← pow_mul, hgeom k]
+      _ = ∑ k ∈ Finset.range ((D + 1) / 2),
+            ((C (P.coeff (2 * k + 1)) * ((X ^ 2 - C c) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i))) * X
+              + (C (P.coeff (2 * k + 1)) * (C c) ^ k) * X) := by
+            apply Finset.sum_congr rfl; intro k _; ring
+      _ = (∑ k ∈ Finset.range ((D + 1) / 2), (C (P.coeff (2 * k + 1)) * ((X ^ 2 - C c) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i))) * X)
+            + ∑ k ∈ Finset.range ((D + 1) / 2), (C (P.coeff (2 * k + 1)) * (C c) ^ k) * X := by
+            rw [Finset.sum_add_distrib]
+      _ = (∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) * ((X ^ 2 - C c) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i))) * X
+            + ∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) * (C c) ^ k * X := by
+            rw [Finset.sum_mul]
+      _ = (X ^ 2 - C c) * (∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)) * X
+            + ∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) * (C c) ^ k * X := by
+            have hpull : ∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) * ((X ^ 2 - C c) *
+                  ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i))
+                = (X ^ 2 - C c) * ∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) *
+                    ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i) := by
+              rw [Finset.mul_sum]
+              apply Finset.sum_congr rfl
+              intro k _
+              ring
+            rw [hpull]
+  -- C u and C v * X as sums over the same coefficients
+  have hCu : C u = ∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) * (C c) ^ k := by
+    simp only [u]
+    rw [map_sum]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [map_mul, map_pow]
+  have hCvX : C v * X = ∑ k ∈ Finset.range ((D + 1) / 2),
+      C (P.coeff (2 * k + 1)) * (C c) ^ k * X := by
+    simp only [v]
+    rw [map_sum, Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [map_mul, map_pow]
+  -- final assembly
+  have hEq : P = ((∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) *
+            ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i))
+          + (∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) *
+            ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)) * X)
+        * (X ^ 2 - C (curvePoly p a b)) + (C u + C v * X) := by
+    calc P
+        = (∑ j ∈ (Finset.range (D + 1)).filter (fun j => j % 2 = 0), C (P.coeff j) * X ^ j)
+          + (∑ j ∈ (Finset.range (D + 1)).filter (fun j => j % 2 = 1), C (P.coeff j) * X ^ j) := by
+            conv_lhs => rw [hP, hfilter]
+      _ = (∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) * (X ^ 2) ^ k)
+          + (∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) * (X ^ 2) ^ k * X) := by
+            rw [hsplit_even, hsplit_odd]
+      _ = ((X ^ 2 - C c) * ∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)
+            + ∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) * (C c) ^ k)
+          + ((X ^ 2 - C c) * (∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)) * X
+            + ∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) * (C c) ^ k * X) := by
+            rw [hEqven, hEqodd]
+      _ = ((∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i))
+            + (∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)) * X)
+          * (X ^ 2 - C c)
+          + (∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) * (C c) ^ k)
+          + (∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) * (C c) ^ k * X) := by ring
+      _ = ((∑ k ∈ Finset.range (D / 2 + 1), C (P.coeff (2 * k)) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i))
+            + (∑ k ∈ Finset.range ((D + 1) / 2), C (P.coeff (2 * k + 1)) *
+              ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)) * X)
+          * (X ^ 2 - C (curvePoly p a b)) + (C u + C v * X) := by
+            rw [hCu, hCvX, hcdef]
+            ring
+  exact ⟨hdu, hdv,
+    ⟨∑ k ∈ Finset.range (D / 2 + 1),
+      C (P.coeff (2 * k)) * ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)
+    + (∑ k ∈ Finset.range ((D + 1) / 2),
+      C (P.coeff (2 * k + 1)) * ∑ i ∈ Finset.range k, (X ^ 2) ^ i * (C c) ^ (k - 1 - i)) * X,
+      hEq⟩⟩end CryptoLean.Polynomial.VanishingMorphism
