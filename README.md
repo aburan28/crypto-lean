@@ -14,7 +14,7 @@ must build on the same toolchain (Lake requires it).
 
 | library | imports | contents |
 |:--|:--|:--|
-| `CryptoLeanCore` | Std only | `iterate` and return times; the N83 state-count bounds (`pairStates`, `squareStates`, `requestedEntries`, with proofs that the source files' two spellings agree); `GF(2)[t]` on `Nat` bit patterns (kernel-reducible, no `native_decide` needed); finite fresh-pivot row cancellation over `Int` and under explicit coefficient laws, including closed-row kernel projection; SplitMix64 |
+| `CryptoLeanCore` | Std only | `iterate` and return times; the N83 state-count bounds (`pairStates`, `squareStates`, `requestedEntries`, with proofs that the source files' two spellings agree); `GF(2)[t]` on `Nat` bit patterns (kernel-reducible, no `native_decide` needed); finite fresh-pivot row cancellation over `Int` and under explicit coefficient laws, including closed-row kernel projection; the finite Boolean cube support bound for signed panels; SplitMix64 |
 | `CryptoLean` | Mathlib | short Weierstrass models and their generic, quartic and sextic twists; torsion fixing; cyclic and finite-field subfield twist tests; conductor arithmetic; Semaev's S₃ and its roots `x(R±F)` |
 | `CryptoLean.Bridge` | both | proofs that a `Core` computation means the Mathlib object (so far: `iterate` equals `f^[n]`, `Returns` iff `Function.IsPeriodicPt`) |
 

@@ -5,3 +5,4 @@ import CryptoLeanCore.FreshPivot
 import CryptoLeanCore.IncidenceBuckets
 import CryptoLeanCore.SplitMix64
 import CryptoLeanCore.WeightedZeroWord
+import CryptoLeanCore.BooleanCubeSupport
