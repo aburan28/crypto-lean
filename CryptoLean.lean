@@ -17,6 +17,7 @@ import CryptoLean.Curve.SubfieldTwists
 import CryptoLean.Curve.TorsionDepth
 import CryptoLean.Curve.Twists
 import CryptoLean.Group.CoprimeTransport
+import CryptoLean.Group.KernelTransport
 import CryptoLean.Group.CyclicEncoding
 import CryptoLean.Group.CyclicTwists
 import CryptoLean.Group.RhoCollision
