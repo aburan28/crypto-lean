@@ -62,6 +62,7 @@ import CryptoLean.OpenProblems.LDC
 import CryptoLean.OpenProblems.LinearProgramming
 import CryptoLean.OpenProblems.MultiUser
 import CryptoLean.OpenProblems.PrimeFieldICThreshold
+import CryptoLean.OpenProblems.SixListSum
 import CryptoLean.OpenProblems.QuantumCC
 import CryptoLean.OpenProblems.SDP
 import CryptoLean.OpenProblems.NumberTheory.Approximation
